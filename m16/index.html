@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrepForBio M16｜肌肉收縮與橫橋循環 — 互動學習 V01</title>
+<meta name="description" content="M16 Muscle Contraction and Cross-Bridge Cycle — offline interactive learning app">
+<style>:root{
+--bg:#F6F0E6;--paper:#FFFDF9;--paper2:#EFE6D8;--ink:#3E4A52;--ink2:#5E6A73;--line:#E2D8C8;
+--sage:#A9BFA4;--sage-d:#6F8F72;--sage-l:#D5E1D0;
+--lav:#CBC0DE;--lav-d:#8C7BAE;--lav-l:#E6E0EF;
+--apr:#F2CFAB;--apr-d:#C98A5C;--apr-l:#F8E6D3;
+--mist:#A9C1D3;--mist-d:#5F7F99;--mist-l:#D8E4EC;
+--rose:#D9A9A0;--rose-d:#B07A72;--honey:#E3BE62;--honey-d:#A8822E;--red:#B5655D;--ok:#557A59;
+--sans:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",Georgia,serif;
+--r:18px;--shadow:0 6px 22px rgba(80,70,50,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;
+background-image:linear-gradient(rgba(140,123,174,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(140,123,174,.05) 1px,transparent 1px);background-size:28px 28px}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mist-d);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bz{display:block}.be{display:block;font-size:.86em;color:var(--ink2);line-height:1.45}
+.inl .bz,.inl .be,button .bz,button .be,.chip .bz,.chip .be,.badge .bz,.badge .be,th .bz,th .be{display:inline}
+b .bz,b .be,strong .bz,strong .be,label .bz,label .be,a .bz,a .be,summary .bz,summary .be{display:inline}
+b .be,strong .be,label .be{margin-left:.35em}
+.btn.pri .be,.btn.sage .be{color:rgba(255,255,255,.88)}
+.opt .be{display:block;margin:0}
+.inl .be,button .be,.chip .be,.badge .be,th .be{margin-left:.35em}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,240,230,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1 1 300px}
+.brand .num{font-family:var(--serif);font-size:30px;color:var(--lav-d);font-weight:700;line-height:1}
+.brand h1{font-family:var(--serif);font-size:19px;margin:0;line-height:1.3;font-weight:700}
+.brand h1 small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--ink2);font-weight:400}
+.seg{display:inline-flex;background:var(--paper2);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:999px;cursor:pointer;font-size:14px;line-height:1.3;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.08);font-weight:700;color:var(--lav-d)}
+nav.modes{max-width:1280px;margin:0 auto;padding:0 18px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+nav.modes button{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:8px 10px;text-align:left;cursor:pointer;min-height:52px;line-height:1.3}
+nav.modes button b{font-family:var(--serif);font-size:18px;margin-right:6px;color:var(--lav-d)}
+nav.modes button[aria-pressed=true]{background:var(--lav-l);border-color:var(--lav-d)}
+nav.modes button .be{display:block;margin:0;font-size:12px}
+main{max-width:1280px;margin:0 auto;padding:16px 18px 60px}
+footer{max-width:1280px;margin:0 auto;padding:0 18px 40px;color:var(--ink2);font-size:13px}
+/* cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.card h2{font-family:var(--serif);font-size:22px;margin:0 0 8px;line-height:1.35}
+.card h3{font-size:17px;margin:14px 0 6px;line-height:1.4}
+.muted{color:var(--ink2)}
+.badge{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;margin:2px 4px 2px 0;line-height:1.5;vertical-align:middle;white-space:normal}
+.b-pdf{background:var(--sage-l);color:#3f5e43}
+.b-ext{background:var(--apr-l);color:#8a5530;border:1px solid var(--apr)}
+.b-model{background:var(--mist-l);color:#3f5f78}
+.b-orig{background:#efe2f5;color:#634b8a;border:1px solid var(--lav)}
+.b-ai{background:#fbeee0;color:#80542c;border:1px dashed var(--apr-d)}
+.ext-block{border-left:4px solid var(--apr);background:var(--apr-l);padding:8px 12px;border-radius:8px;margin:8px 0}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:7px 14px;cursor:pointer;min-height:40px;line-height:1.3;font-size:15px}
+.btn:hover{background:var(--paper2)}
+.btn.pri{background:var(--lav-d);color:#fff;border-color:var(--lav-d)}
+.btn.pri:hover{background:#7a69a0}
+.btn.sage{background:var(--sage-d);color:#fff;border-color:var(--sage-d)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[aria-pressed=true]{background:var(--mist-l);border-color:var(--mist-d);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctrls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.ctrls label{font-size:14px}
+input[type=range]{accent-color:var(--lav-d);width:100%;min-height:32px}
+.fig{background:linear-gradient(#FFFDF9,#FBF6EE);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.fig svg{display:block;width:100%;height:auto}
+.fig .tag{position:static;padding:6px 8px 0;text-align:right}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.read div{background:var(--paper2);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.4}
+.read b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.read .ok{color:var(--ok)} .read .chg{color:var(--apr-d)}
+.status{padding:8px 12px;border-radius:10px;background:var(--mist-l);font-weight:700;margin-top:8px}
+.status.rigor{background:#f3dcd8;color:#7d3f38}.status.run{background:var(--sage-l);color:#3f5e43}
+/* layout A */
+.lesson{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+.toc{position:sticky;top:150px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.toc button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:7px 8px;border-radius:10px;cursor:pointer;line-height:1.35;font-size:14px;align-items:flex-start}
+.toc button .n{font-family:var(--serif);color:var(--lav-d);font-weight:700;min-width:24px}
+.toc button[aria-current=true]{background:var(--lav-l);font-weight:700}
+.toc button .dn{margin-left:auto;color:var(--sage-d)}
+.chap-h{display:flex;gap:14px;align-items:flex-start}
+.chap-h .big{font-family:var(--serif);font-size:54px;line-height:.95;color:var(--lav);font-weight:700}
+.steps{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
+.steps li{padding:6px 10px;border-radius:10px;background:var(--paper2);font-size:14.5px;line-height:1.45;border-left:4px solid transparent}
+.steps li.on{background:var(--apr-l);border-left-color:var(--apr-d);font-weight:700}
+.steps li.done{opacity:.75}
+.caption{min-height:3.2em;background:var(--paper2);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15.5px}
+.think{background:var(--lav-l);border-radius:12px;padding:10px 14px;margin-top:12px}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fffefb}
+.q .stem{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);padding:9px 12px;border-radius:10px;margin:6px 0;cursor:pointer;line-height:1.45;font-size:15px}
+.opt:hover{background:var(--paper2)}
+.opt.right{background:#e3eedf;border-color:var(--sage-d)}
+.opt.wrong{background:#f6e1dc;border-color:var(--red)}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.good{background:#e3eedf}.fb.bad{background:#f6e1dc}
+.verb{font-family:Georgia,"Times New Roman",serif;background:#faf6ef;border:1px solid var(--line);border-radius:10px;padding:10px 14px;line-height:1.6}
+.order{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.order li{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.order li.drag{opacity:.85;box-shadow:0 8px 20px rgba(0,0,0,.15);background:var(--lav-l);position:relative;z-index:5}
+.order li.right{border-color:var(--sage-d);background:#e9f2e6}.order li.wrong{border-color:var(--red);background:#f8e7e3}
+.order .h{cursor:grab;font-size:20px;color:var(--ink2);padding:0 6px;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center}
+.order .t{flex:1;font-family:Georgia,serif;font-size:16px}
+.order .pos{font-weight:700;color:var(--lav-d);min-width:22px}
+.order .mv{min-width:40px;min-height:40px;padding:0}
+table.tb{border-collapse:collapse;width:100%;font-size:14.5px}
+table.tb th,table.tb td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.45}
+table.tb th{background:var(--paper2)}
+.tbwrap{overflow-x:auto}
+.flash{perspective:800px}
+.cardflip{border:1px solid var(--line);border-radius:14px;padding:14px;min-height:110px;background:var(--paper);cursor:pointer;text-align:left;width:100%}
+.cardflip[aria-pressed=true]{background:var(--mist-l)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--lav-d)}
+.lab{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+.panel h3{margin:12px 0 4px;font-size:15px}
+.switch{display:flex;align-items:center;gap:10px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:12px;font-size:14px;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:.95}
+.hot{cursor:pointer}
+.hot:focus-visible{outline:none}
+.hot:focus-visible .hl,.hot:hover .hl{stroke:var(--apr-d);stroke-width:3}
+@media (max-width:980px){
+ .lesson{grid-template-columns:1fr}
+ .toc{position:static;display:flex;overflow-x:auto;gap:4px;padding:6px}
+ .toc button{width:auto;flex:0 0 auto;white-space:nowrap}
+ .toc button .be{display:none}
+ .lab{grid-template-columns:1fr}
+ .grid2{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+ body{font-size:15.5px}
+ header.top{position:static}
+ .top-in{padding:8px 12px}
+ .brand h1{font-size:16px}
+ nav.modes{grid-template-columns:repeat(2,1fr);padding:0 12px 8px}
+ nav.modes button{min-height:46px;padding:6px 8px}
+ main{padding:12px 10px 50px}
+ .card{padding:14px 14px}
+ .grid3{grid-template-columns:1fr}
+ .chap-h .big{font-size:40px}
+ .card h2{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<a class="sr-only" href="#main">跳到主要內容 / Skip to content</a>
+<header class="top"><div class="top-in"><div class="brand"><span class="num">M16</span><h1 id="ttl"></h1></div>
+<div class="seg" id="langSeg" role="group" aria-label="語言 Language"><button data-l="zh" aria-pressed="false">繁體中文</button><button data-l="en" aria-pressed="false">English</button><button data-l="bi" aria-pressed="true">雙語</button></div></div>
+<nav class="modes" aria-label="學習模式 Learning modes"></nav></header>
+<main id="main" tabindex="-1"></main><footer id="foot"></footer><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">此互動軟體需要啟用 JavaScript。This app needs JavaScript.</p></noscript>
+<script>'use strict';
+/* ===== core state & i18n ===== */
+const S={fk:1,lang:'bi',mode:'A',chap:0,visited:new Set([0]),speed:1};
+const C={bg:'#F6F0E6',ink:'#3E4A52',ink2:'#5E6A73',sage:'#A9BFA4',sageD:'#6F8F72',sageL:'#D5E1D0',lav:'#CBC0DE',lavD:'#8C7BAE',lavL:'#E6E0EF',apr:'#F2CFAB',aprD:'#C98A5C',aprL:'#F8E6D3',mist:'#A9C1D3',mistD:'#5F7F99',mistL:'#D8E4EC',rose:'#D9A9A0',roseD:'#B07A72',honey:'#E3BE62',honeyD:'#A8822E',red:'#B5655D',white:'#fff'};
+function t(zh,en){if(zh===en)return zh;if(S.lang==='zh')return zh;if(S.lang==='en')return en;return '<span class="bz">'+zh+'</span><span class="be">'+en+'</span>';}
+function tp(zh,en){return S.lang==='zh'?zh:S.lang==='en'?en:zh+' / '+en;}
+const $=(s,r=document)=>r.querySelector(s);const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstElementChild;}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const lerp=(a,b,k)=>a+(b-a)*k;
+const ease=x=>{x=clamp(x);return x*x*(3-2*x);};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(msg){const el=$('#toast');el.innerHTML=msg;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),2600);}
+/* badges */
+const B={
+ pdf:(ref)=>'<span class="badge b-pdf">'+t('依據教材 '+ref,'Source: '+ref)+'</span>',
+ ext:()=>'<span class="badge b-ext">'+t('【延伸教學】','[Extension — not in source PDF]')+'</span>',
+ inf:()=>'<span class="badge b-ext">'+t('【延伸教學・由教材推論】','[Extension — inferred from source]')+'</span>',
+ model:()=>'<span class="badge b-model">'+t('教學示意模型（非定量生理模擬）','Teaching schematic (not a quantitative physiological simulation)')+'</span>',
+ orig:(ref)=>'<span class="badge b-orig">'+t('原始考題 '+ref,'Original exam item '+ref)+'</span>',
+ ai:()=>'<span class="badge b-ai">'+t('AI 設計練習題（非原始考題）','AI-made practice (not an original item)')+'</span>'
+};
+/* ===== animation registry ===== */
+const Anim={list:[],last:0,add(c){this.list.push(c);return c;},clear(){this.list.forEach(c=>c.destroy&&c.destroy());this.list=[];},
+ loop(ts){const dt=Math.min(0.05,(ts-(this.last||ts))/1000);this.last=ts;for(const c of this.list){try{c.tick&&c.tick(dt);}catch(e){console.error(e);}}requestAnimationFrame(t2=>this.loop(t2));}};
+/* ===== SVG text helpers ===== */
+function sx(s){return esc(s).replace(/\^\{([^}]*)\}/g,'<tspan baseline-shift="super" font-size="70%">$1</tspan>').replace(/_\{([^}]*)\}/g,'<tspan baseline-shift="sub" font-size="70%">$1</tspan>');}
+/* label: two-line in bilingual mode */
+function L(x,y,zh,en,o={}){const fs=(o.fs||20)*S.fk,col=o.col||C.ink,anc=o.anc||'middle',w=o.bold?'700':'500';
+ const base=`style="font-family:var(--sans)" text-anchor="${anc}" fill="${col}" font-weight="${w}"`;
+ const bg=o.bg?`paint-order="stroke" stroke="${o.bg}" stroke-width="6" stroke-linejoin="round"`:'';
+ if(S.lang==='zh')return `<text x="${x}" y="${y}" font-size="${fs}" ${base} ${bg}>${sx(zh)}</text>`;
+ if(S.lang==='en')return `<text x="${x}" y="${y}" font-size="${fs*0.92}" ${base} ${bg}>${sx(en)}</text>`;
+ const estW=(str)=>{let w=0;for(const ch of str.replace(/[\^_]\{|\}/g,''))w+=/[\u2E80-\uFFFF]/.test(ch)?1:0.56;return w;};
+ if(o.one&&(estW(zh)+estW(en)+0.5)*fs*0.9<=(o.maxw||330))return `<text x="${x}" y="${y}" font-size="${fs*0.9}" ${base} ${bg}>${sx(zh)} ${sx(en)}</text>`;
+ const up=o.up?-fs*1.05:0;
+ return `<text x="${x}" y="${y+up}" font-size="${fs}" ${base} ${bg}>${sx(zh)}</text><text x="${x}" y="${y+up+fs*1.12}" font-size="${fs*0.78}" ${base} ${bg} fill-opacity=".85">${sx(en)}</text>`;}
+function TX(x,y,s,o={}){const fs=(o.fs||18)*(o.nok?1:S.fk);return `<text x="${x}" y="${y}" font-size="${fs}" style="font-family:var(--sans)" text-anchor="${o.anc||'middle'}" fill="${o.col||C.ink}" font-weight="${o.bold?700:500}" ${o.bg?`paint-order="stroke" stroke="${o.bg}" stroke-width="5" stroke-linejoin="round"`:''}>${sx(s)}</text>`;}
+const DEFS=`<defs>
+<radialGradient id="gSage" cx=".35" cy=".3"><stop offset="0" stop-color="#E8F0E4"/><stop offset=".6" stop-color="${C.sage}"/><stop offset="1" stop-color="${C.sageD}"/></radialGradient>
+<radialGradient id="gSage2" cx=".35" cy=".3"><stop offset="0" stop-color="#DDE8D8"/><stop offset=".6" stop-color="#97B092"/><stop offset="1" stop-color="#5E7E61"/></radialGradient>
+<radialGradient id="gMist" cx=".35" cy=".3"><stop offset="0" stop-color="#EEF4F8"/><stop offset=".6" stop-color="${C.mist}"/><stop offset="1" stop-color="${C.mistD}"/></radialGradient>
+<radialGradient id="gRose" cx=".35" cy=".3"><stop offset="0" stop-color="#F6E6E2"/><stop offset=".6" stop-color="${C.rose}"/><stop offset="1" stop-color="${C.roseD}"/></radialGradient>
+<radialGradient id="gHoney" cx=".35" cy=".3"><stop offset="0" stop-color="#FFF4D2"/><stop offset=".6" stop-color="${C.honey}"/><stop offset="1" stop-color="${C.honeyD}"/></radialGradient>
+<radialGradient id="gApr" cx=".35" cy=".3"><stop offset="0" stop-color="#FCEFE2"/><stop offset=".6" stop-color="${C.apr}"/><stop offset="1" stop-color="${C.aprD}"/></radialGradient>
+<linearGradient id="gRod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4D5E1"/><stop offset=".45" stop-color="#E6EEF4"/><stop offset="1" stop-color="${C.mistD}"/></linearGradient>
+<linearGradient id="gLav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFEAF5"/><stop offset="1" stop-color="${C.lav}"/></linearGradient>
+<marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${C.aprD}"/></marker>
+<marker id="arwI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${C.ink2}"/></marker>
+</defs>`;
+function chip(kind,x,y,s=1,op=1){if(op<=0.01)return '';
+ if(kind==='Pi')return `<g opacity="${op}"><circle cx="${x}" cy="${y}" r="${15*s}" fill="url(#gMist)" stroke="${C.mistD}" stroke-width="1.2"/>${TX(x,y+5.5*s,'P_{i}',{fs:15*s,bold:1,nok:1})}</g>`;
+ if(kind==='Ca')return `<g opacity="${op}"><circle cx="${x}" cy="${y}" r="${14*s}" fill="${C.honey}" fill-opacity=".25"/><circle cx="${x}" cy="${y}" r="${7.5*s}" fill="url(#gHoney)" stroke="${C.honeyD}" stroke-width="1"/></g>`;
+ const col=kind==='ATP'?C.aprD:C.lavD,w=58*s,hh=26*s;
+ return `<g opacity="${op}"><rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="${hh/2}" fill="${col}" stroke="#fff" stroke-width="1.5"/>${TX(x,y+5.5*s,kind,{fs:15*s,bold:1,col:'#fff',nok:1})}</g>`;}
+/* ===== cross-bridge head state machine (shared) =====
+ states: 0 hydrolysis→re-cock (detached) ; 1 bind ; 2 Pi release + power stroke ; 3 ADP release ; 4 ATP binds → detach */
+const HDUR=[0.9,0.6,0.9,0.55,0.8];
+function newHead(thr=0.5){return {s:0,p:1,thr,blocked:''};}
+/* env: {exposed:0..1, atp:bool} ; returns true if a power-stroke progress happened (dp) */
+function headCanAdvance(hd,env){const nx=(hd.s+1)%5;
+ if(nx===1&&!(env.exposed>hd.thr))return 'ca';
+ if(nx===4&&!env.atp)return 'atp';
+ return '';}
+function stepHead(hd,dt,env){let dp=0;
+ if(hd.p>=1&&hd.s===0&&(hd.dw||0)<0.4){hd.dw=(hd.dw||0)+dt;return 0;}
+ if(hd.p<1){const np=Math.min(1,hd.p+dt/HDUR[hd.s]);if(hd.s===2)dp=np-hd.p;hd.p=np;hd.blocked='';return dp;}
+ const why=headCanAdvance(hd,env);hd.blocked=why;
+ if(!why){hd.s=(hd.s+1)%5;hd.p=0;hd.dw=0;}
+ return 0;}
+function headAttached(hd){return hd.s===2||hd.s===3||(hd.s===1&&hd.p>0.85)||(hd.s===4&&hd.p<0.45);}
+/* teaching step index 0..5 for the step list */
+function headStepIdx(hd){if(hd.s===0)return hd.p<1?5:0;return hd.s;}
+/* Ca -> troponin occupancy (illustrative Hill curve) */
+function caToExposed(ca){const K=40,n=4;const c=Math.max(0,ca);return Math.pow(c,n)/(Math.pow(c,n)+Math.pow(K,n));}
+
+/* ===== Speed / transport controls ===== */
+function transportHTML(id,o={}){return `<div class="ctrls" role="group" aria-label="${tp('動畫控制','Animation controls')}">
+<button class="btn pri" data-a="play" id="${id}-play" aria-label="${tp('播放或暫停','Play or pause')}">▶ ${t('播放','Play')}</button>
+${o.noBack?'':`<button class="btn" data-a="back" aria-label="${tp('上一步','Previous step')}">⏮ ${t('上一步','Back')}</button>`}
+<button class="btn" data-a="step" aria-label="${tp('下一步','Next step')}">⏭ ${t('下一步','Step')}</button>
+<button class="btn" data-a="replay" aria-label="${tp('重播','Replay')}">↺ ${t('重播','Replay')}</button>
+<label class="inl">${t('速度','Speed')} <select data-a="speed" aria-label="${tp('播放速度','Playback speed')}">${[0.25,0.5,1,1.5,2].map(v=>`<option value="${v}" ${v==S.speed?'selected':''}>${v}×</option>`).join('')}</select></label></div>`;}
+function bindTransport(root,comp){root.querySelectorAll('[data-a]').forEach(el=>{const a=el.dataset.a;
+ if(a==='speed')el.addEventListener('change',()=>{S.speed=+el.value;comp.speedChanged&&comp.speedChanged();});
+ else el.addEventListener('click',()=>comp[a]());});
+ comp.syncPlay=()=>{const b=root.querySelector('[data-a=play]');if(b)b.innerHTML=comp.playing?('❚❚ '+t('暫停','Pause')):('▶ '+t('播放','Play'));};}
+
+/* ===== Cross-bridge cycle close-up view ===== */
+const CY={W:640,H:345,siteY:118,piv:{x:300,y:250},dx:66,period:132,bead:44};
+CY.dy=CY.piv.y-CY.siteY;CY.cockX=CY.piv.x+CY.dx;CY.postX=CY.piv.x-CY.dx;CY.len=Math.hypot(CY.dx,CY.dy);
+CY.aC=Math.atan2(CY.dy,CY.dx);CY.aP=Math.PI-CY.aC;
+const STEP_TXT=[
+ ['① 上膛（預備）：頭部握著 ADP + Pᵢ，處於高能量狀態','① Cocked: the head holds ADP + Pᵢ (high-energy state)'],
+ ['② 結合：上膛的頭部結合肌動蛋白，形成橫橋','② Bind: the cocked head binds actin → cross-bridge'],
+ ['③ Pᵢ 釋放 → 動力衝程：頭部擺動，把細肌絲拉向肌節中央','③ Pᵢ released → power stroke: head pivots, pulls thin filament toward the center'],
+ ['④ ADP 釋放：頭部仍連在肌動蛋白上','④ ADP released: the head is still attached to actin'],
+ ['⑤ 新的 ATP 結合 → 頭部放開肌動蛋白（脫離）','⑤ A new ATP binds → the head lets go of actin'],
+ ['⑥ ATP 水解為 ADP + Pᵢ → 頭部重新上膛','⑥ ATP hydrolyzed to ADP + Pᵢ → head re-cocked']];
+class CycleView{
+ constructor(host,opt={}){this.host=host;this.opt=opt;this.env=opt.env||(()=>({ca:100,atp:true}));
+  this.syncPlay=()=>{};this.hd=newHead(0.5);this.off=0;this.playing=!!opt.autoplay;this.stopAtEnd=false;this.hist=[];this.lastIdx=-1;
+  host.innerHTML=`<div class="fig"><svg viewBox="0 0 ${CY.W} ${CY.H}" role="img" aria-label="${tp('橫橋循環示意動畫：肌凝蛋白頭部與肌動蛋白','Cross-bridge cycle animation: myosin head and actin')}"></svg><div class="tag">${B.model()}</div></div>
+  ${opt.noControls?'':transportHTML('cy')}
+  ${opt.noSteps?'':`<ol class="steps" aria-label="${tp('橫橋循環步驟','Cross-bridge cycle steps')}">${STEP_TXT.map((s,i)=>`<li data-i="${i}">${t(s[0],s[1])}</li>`).join('')}</ol>`}
+  <div class="caption" aria-live="polite"></div>`;
+  this.svg=host.querySelector('svg');this.cap=host.querySelector('.caption');
+  if(!opt.noControls){bindTransport(host,this);this.syncPlay();}
+  this.draw();}
+ get exposed(){const e=this.env();return e.exposedOverride!=null?e.exposedOverride:caToExposed(e.ca);}
+ envH(){const e=this.env();return {exposed:this.exposed,atp:e.atp};}
+ play(){if(this.playing){this.playing=false;}else{this.playing=true;this.stopAtEnd=false;}this.syncPlay();}
+ pause(){this.playing=false;this.syncPlay&&this.syncPlay();}
+ step(){const hd=this.hd;if(hd.p<1){this.playing=true;this.stopAtEnd=true;this.syncPlay();return;}
+  const why=headCanAdvance(hd,this.envH());
+  if(why){hd.blocked=why;this.draw();toast(why==='atp'?tp('沒有 ATP：頭部無法脫離（屍僵狀態）','No ATP: the head cannot detach (rigor)'):tp('Ca²⁺ 不足：結合位仍被原肌凝蛋白遮住','Too little Ca²⁺: binding sites still covered by tropomyosin'));return;}
+  this.hist.push({s:hd.s,p:1,off:this.off});if(this.hist.length>30)this.hist.shift();
+  hd.s=(hd.s+1)%5;hd.p=0;this.playing=true;this.stopAtEnd=true;this.syncPlay();}
+ back(){const sn=this.hist.pop();this.playing=false;if(sn){this.hd.s=sn.s;this.hd.p=1;this.off=sn.off;}else{this.hd.s=0;this.hd.p=1;this.off=0;}this.syncPlay();this.draw();}
+ replay(){this.hd=newHead(0.5);this.off=0;this.hist=[];this.playing=true;this.stopAtEnd=false;this.syncPlay();this.draw();}
+ reset(){this.hd=newHead(0.5);this.off=0;this.hist=[];this.draw();}
+ tick(dt){if(!this.playing){this.draw();return;}const hd=this.hd;dt*=S.speed;
+  if(hd.p>=1&&this.stopAtEnd){this.playing=false;this.stopAtEnd=false;this.syncPlay();this.draw();return;}
+  const snap={s:hd.s,p:1,off:this.off};
+  const dp=stepHead(hd,dt,this.envH());if(hd.s!==snap.s){this.hist.push(snap);if(this.hist.length>30)this.hist.shift();}this.off+=dp*CY.period;
+  if(this.opt.onStroke&&dp>0)this.opt.onStroke(dp);
+  this.draw();}
+ tipPos(){const hd=this.hd,p=ease(hd.p),P=CY.piv;const det=(a)=>({x:P.x+Math.cos(a)*(CY.len-24),y:P.y-Math.sin(a)*(CY.len-24)});
+  const site=(x)=>({x,y:CY.siteY});
+  switch(hd.s){
+   case 0:{const k=ease((hd.p-0.35)/0.65);return det(lerp(CY.aP,CY.aC,k));}
+   case 1:{const a=det(CY.aC),b=site(CY.cockX);return {x:lerp(a.x,b.x,p),y:lerp(a.y,b.y,p)};}
+   case 2:return site(lerp(CY.cockX,CY.postX,hd.p));
+   case 3:return site(CY.postX);
+   case 4:{const k=ease((hd.p-0.45)/0.55);const a=site(CY.postX),b=det(CY.aP);return {x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k)};}}}
+ draw(){const hd=this.hd,P=CY.piv,ex=this.exposed,env=this.env();let o=DEFS;
+  o+=`<rect width="${CY.W}" height="${CY.H}" fill="none"/>`;
+  // free Ca ions
+  const nCa=Math.round((env.ca||0)/12);for(let i=0;i<nCa;i++){const x=(i*97+40)%600+20,y=30+((i*53)%40)+Math.sin(performance.now()/900+i)*4;o+=chip('Ca',x,y,0.7,0.8);}
+  // direction hint
+  o+=`<line x1="150" y1="178" x2="40" y2="178" stroke="${C.ink2}" stroke-width="2" marker-end="url(#arwI)" stroke-dasharray="5 4"/>`+L(110,170,'朝肌節中央（M 線）','toward sarcomere center',{fs:15,col:C.ink2,up:1});
+  // thin filament
+  const off=this.off,b=CY.bead;const shift=((off%(b*2))+b*2)%(b*2);
+  for(let r=0;r<2;r++)for(let i=-2;i<18;i++){const x=i*b-shift+(r?b/2:0)+10;const yy=r?100:80;const ph=Math.sin((i*b-off+ (r?b/2:0))/70);
+   o+=`<ellipse cx="${x}" cy="${yy+ph*3}" rx="${b*0.56}" ry="${19}" fill="url(#${r?'gSage2':'gSage'})" stroke="${C.sageD}" stroke-width="1" />`;}
+  // binding sites
+  const sOff=((CY.cockX-off)%CY.period+CY.period)%CY.period;const sites=[];for(let x=sOff-CY.period;x<CY.W+CY.period;x+=CY.period)sites.push(x);
+  sites.forEach(x=>{o+=`<ellipse cx="${x}" cy="${CY.siteY-4}" rx="10" ry="6" fill="#2F4A33" stroke="#fff" stroke-width="2"/>`;});
+  // troponin
+  const tOff=((CY.cockX+66-off)%(CY.period*2)+CY.period*2)%(CY.period*2);
+  const tmY=lerp(CY.siteY-4,76,clamp((ex-0.15)/0.6));
+  const tnPts=[];for(let x=tOff-CY.period*2;x<CY.W+CY.period*2;x+=CY.period*2)tnPts.push(x);
+  // tropomyosin strand
+  let d='';for(let x=-20;x<=CY.W+20;x+=10){const y=tmY+Math.sin((x+off)/38)*2.5;d+=(x===-20?'M':'L')+x+','+y.toFixed(1);}
+  o+=`<path d="${d}" stroke="${C.lavD}" stroke-width="11" fill="none" stroke-linecap="round" opacity=".95"/><path d="${d}" stroke="${C.lavL}" stroke-width="3" fill="none" opacity=".7"/>`;
+  tnPts.forEach(x=>{const sw=1+0.15*ex;o+=`<ellipse cx="${x}" cy="${tmY-2}" rx="${17*sw}" ry="${12/sw}" fill="url(#gRose)" stroke="${C.roseD}" stroke-width="1.2"/>`;
+   const nb=ex>0.6?2:ex>0.25?1:0;for(let k=0;k<nb;k++)o+=chip('Ca',x-7+k*14,tmY-16,0.75,1);});
+  // thick filament
+  o+=`<rect x="0" y="${P.y+4}" width="${CY.W}" height="28" rx="14" fill="url(#gRod)" stroke="${C.mistD}" stroke-width="1"/>`;
+  for(let x=20;x<CY.W;x+=34)o+=`<line x1="${x}" y1="${P.y+10}" x2="${x+14}" y2="${P.y+26}" stroke="${C.mistD}" stroke-opacity=".35" stroke-width="2"/>`;
+  // head
+  const tp_=this.tipPos();const ang=Math.atan2(P.y-tp_.y,tp_.x-P.x);const ux=Math.cos(ang),uy=-Math.sin(ang);const len=Math.hypot(tp_.x-P.x,tp_.y-P.y);
+  const hc={x:P.x+ux*(len-26),y:P.y+uy*(len-26)};const nk={x:P.x+ux*(len-52),y:P.y+uy*(len-52)};
+  const cocked=(hd.s===0&&hd.p>=1)||hd.s===1;
+  if(cocked)o+=`<circle cx="${hc.x}" cy="${hc.y}" r="46" fill="${C.apr}" opacity=".35"/>`;
+  o+=`<path d="M${P.x-30},${P.y+6} Q${P.x-6},${P.y+2} ${P.x},${P.y} L${nk.x},${nk.y}" stroke="${C.mistD}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  o+=`<ellipse cx="${hc.x}" cy="${hc.y}" rx="38" ry="23" transform="rotate(${-ang*180/Math.PI} ${hc.x} ${hc.y})" fill="url(#gMist)" stroke="${C.mistD}" stroke-width="1.5"/>`;
+  const att=headAttached(hd);
+  if(att)o+=`<circle cx="${tp_.x}" cy="${tp_.y-2}" r="6" fill="${C.aprD}"/>`;
+  // chips on head
+  const ch=(k,dx,dy,s,op)=>chip(k,hc.x+dx,hc.y+dy,s,op);const p=hd.p;
+  if(hd.s===0){if(p<0.3){o+=ch('ATP',0,0,0.95,1-clamp((p-0.15)/0.15));}if(p>0.15){const k=clamp((p-0.15)/0.2);o+=ch('ADP',-16-6*k,0,0.9,k)+ch('Pi',24+4*k,2,0.9,k);}}
+  else if(hd.s===1){o+=ch('ADP',-22,0,0.9,1)+ch('Pi',28,2,0.9,1);}
+  else if(hd.s===2){o+=ch('ADP',-22,0,0.9,1);const k=clamp(p/0.35);o+=chip('Pi',hc.x+28+k*90,hc.y+2+k*50,0.9,1-k);}
+  else if(hd.s===3){const k=clamp(p/0.8);o+=chip('ADP',hc.x-22+k*120,hc.y+k*55,0.9,1-k);}
+  else if(hd.s===4){const k=ease(clamp(p/0.45));o+=chip('ATP',lerp(600,hc.x,k),lerp(205,hc.y,k),0.95,1);}
+  // power stroke arrow
+  if(hd.s===2&&p<0.98)o+=`<line x1="${CY.cockX+40}" y1="40" x2="${CY.postX-30}" y2="40" stroke="${C.aprD}" stroke-width="4" marker-end="url(#arw)"/>`+L(CY.W/2+20,30,'細肌絲被拉向中央','thin filament pulled toward center',{fs:16,col:C.aprD,bold:1,bg:'#FFFDF9',one:1});
+  // labels
+  o+=L(560,152,'細肌絲（肌動蛋白）','thin filament (actin)',{fs:15,col:C.sageD,bold:1,bg:'#FFFDF9'});
+  o+=L(628,306,'粗肌絲（肌凝蛋白）','thick filament (myosin)',{fs:15,col:C.mistD,bold:1,anc:'end'});
+  o+=L(12,226,ex>0.5?'結合位暴露':'原肌凝蛋白遮住結合位',ex>0.5?'binding sites exposed':'tropomyosin covers sites',{fs:14,col:C.lavD,bold:1,anc:'start'});
+  if(cocked)o+=L(hc.x+86,hc.y+40,'高能量・上膛','high-energy, cocked',{fs:14,col:C.aprD,bold:1,bg:'#FFFDF9'});
+  if(hd.p>=1&&hd.blocked==='atp')o+=L(CY.W/2+120,214,'沒有 ATP → 頭部無法脫離','No ATP → head cannot detach',{fs:16,col:C.red,bold:1,bg:'#FFFDF9'});
+  if(hd.p>=1&&hd.blocked==='ca')o+=L(CY.W/2+150,170,'等待 Ca²⁺ 暴露結合位','waiting for Ca²⁺ to expose sites',{fs:16,col:C.red,bold:1,bg:'#FFFDF9'});
+  this.svg.innerHTML=o;
+  const idx=headStepIdx(hd);
+  if(idx!==this.lastIdx||hd.blocked!==this.lastBlk){this.lastIdx=idx;this.lastBlk=hd.blocked;
+   this.host.querySelectorAll('.steps li').forEach((li,i)=>{li.classList.toggle('on',i===idx);});
+   let c=t(STEP_TXT[idx][0],STEP_TXT[idx][1]);
+   if(hd.blocked==='atp'&&hd.p>=1)c=t('停在 ④ 之後：沒有 ATP，頭部無法放開肌動蛋白 → 肌肉維持僵硬（屍僵的分子原因）','Stuck after ④: without ATP the head cannot release actin → muscle stays stiff (the molecular cause of rigor mortis)');
+   if(hd.blocked==='ca'&&hd.p>=1)c=t('停在 ① 上膛：Ca²⁺ 不足，原肌凝蛋白遮住結合位，頭部無法結合 → 肌肉放鬆','Waiting at ① cocked: too little Ca²⁺, tropomyosin covers the sites, the head cannot bind → muscle relaxed');
+   this.cap.innerHTML=c;}}
+}
+
+/* ===== Sarcomere schematic (shared) ===== */
+const SA={W:640,H:300,cx:320,u:200,TH:0.8,TN:1.0,REST:1.25,MIN:1.0,rowsThin:[110,166,222],rowsThick:[138,194]};
+function sarcMeasures(half){return {sarc:2*half,A:2*SA.TH,I:2*(half-SA.TH),H:Math.max(0,Math.min(2*SA.TH,2*(half-SA.TN))),thick:2*SA.TH,thin:SA.TN};}
+function makeSarcHeads(){const hs=[];let k=0;SA.rowsThick.forEach((y,ri)=>{for(const side of[-1,1])for(let x=0.14;x<=0.78;x+=0.08)for(const ud of[-1,1]){const hd=newHead(((k*0.618)%1)*0.8+0.1);hd.x=side*x;hd.y=y;hd.ud=ud;hd.c=-side;hd.s=0;hd.p=1;hs.push(hd);k++;}});return hs;}
+function drawSarc(o){const {half}=o;const u=SA.u,cx=SA.cx,X=v=>cx+v*u;const ZL=X(-half),ZR=X(half);const ex=o.exposed||0;let s='';
+ const bandY=o.bandY||(S.lang==='bi'?50:42),bh=24;
+ if(o.bands!==false){
+  // band strip
+  s+=`<rect x="0" y="${bandY}" width="${SA.W}" height="${bh}" fill="#F3EEF7"/>`;
+  s+=`<rect x="${X(-SA.TH)}" y="${bandY}" width="${2*SA.TH*u}" height="${bh}" fill="${C.lavD}" opacity=".75"/>`;
+  // neighbour A bands
+  s+=`<rect x="${X(-2*half-SA.TH)}" y="${bandY}" width="${2*SA.TH*u}" height="${bh}" fill="${C.lavD}" opacity=".75"/><rect x="${X(2*half-SA.TH)}" y="${bandY}" width="${2*SA.TH*u}" height="${bh}" fill="${C.lavD}" opacity=".75"/>`;
+  const Hw=2*(half-SA.TN);if(Hw>0.005)s+=`<rect x="${X(-Hw/2)}" y="${bandY}" width="${Hw*u}" height="${bh}" fill="${C.lav}" />`;
+  if(o.hl==='A')s+=`<rect x="${X(-SA.TH)}" y="${bandY-4}" width="${2*SA.TH*u}" height="${bh+8}" fill="none" stroke="${C.aprD}" stroke-width="3" rx="4"/>`;
+  if(o.hl==='H'&&Hw>0)s+=`<rect x="${X(-Hw/2)}" y="${bandY-4}" width="${Hw*u}" height="${bh+8}" fill="none" stroke="${C.aprD}" stroke-width="3" rx="4"/>`;
+  if(o.hl==='I'){s+=`<rect x="${ZL}" y="${bandY-4}" width="${(half-SA.TH)*u}" height="${bh+8}" fill="none" stroke="${C.aprD}" stroke-width="3" rx="4"/><rect x="${X(SA.TH)}" y="${bandY-4}" width="${(half-SA.TH)*u}" height="${bh+8}" fill="none" stroke="${C.aprD}" stroke-width="3" rx="4"/>`;}
+ }
+ // highlight regions in filament area
+ const fy0=92,fy1=240;
+ if(o.hl==='I')s+=`<rect x="${ZL}" y="${fy0}" width="${(half-SA.TH)*u}" height="${fy1-fy0}" fill="${C.apr}" opacity=".28"/><rect x="${X(SA.TH)}" y="${fy0}" width="${(half-SA.TH)*u}" height="${fy1-fy0}" fill="${C.apr}" opacity=".28"/>`;
+ if(o.hl==='A')s+=`<rect x="${X(-SA.TH)}" y="${fy0}" width="${2*SA.TH*u}" height="${fy1-fy0}" fill="${C.lav}" opacity=".25"/>`;
+ if(o.hl==='H'){const Hw=2*(half-SA.TN);if(Hw>0)s+=`<rect x="${X(-Hw/2)}" y="${fy0}" width="${Hw*u}" height="${fy1-fy0}" fill="${C.mist}" opacity=".3"/>`;}
+ // thin filaments (this sarcomere + neighbours' halves)
+ const thin=(x0,x1,y)=>{let r=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${o.hl==='thin'?C.aprD:C.sageD}" stroke-width="7" stroke-linecap="round"/>`;
+  r+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${C.sageL}" stroke-width="2.5" stroke-dasharray="3 5"/>`;
+  if(o.mol!==false){const ty=y-3+(-3*ex);r+=`<line x1="${x0}" y1="${ty}" x2="${x1}" y2="${ty}" stroke="${C.lavD}" stroke-width="1.6" opacity=".85"/>`;
+   const a=Math.min(x0,x1),b=Math.max(x0,x1);for(let x=a+14;x<b-4;x+=34){r+=`<circle cx="${x}" cy="${ty}" r="3.4" fill="${C.rose}" stroke="${C.roseD}" stroke-width=".8"/>`;if(ex>0.4)r+=`<circle cx="${x+4}" cy="${ty-4}" r="2.6" fill="${C.honey}"/>`;}}
+  return r;};
+ SA.rowsThin.forEach(y=>{s+=thin(ZL,ZL+SA.TN*u,y)+thin(ZR,ZR-SA.TN*u,y)+thin(ZL,ZL-SA.TN*u,y)+thin(ZR,ZR+SA.TN*u,y);});
+ // thick filaments
+ const thick=(c,y,hl)=>{let r=`<rect x="${c-SA.TH*u}" y="${y-7}" width="${2*SA.TH*u}" height="14" rx="7" fill="url(#gRod)" stroke="${hl?C.aprD:C.mistD}" stroke-width="${hl?2.5:1}"/>`;return r;};
+ SA.rowsThick.forEach(y=>{s+=thick(cx,y,o.hl==='thick')+thick(X(-2*half),y)+thick(X(2*half),y);});
+ // heads
+ const drawHead=(hx,y,ud,c,state)=>{// state: {att, k (0 cocked..1 post)}
+  const len=state.att?20:14;const dx=lerp(-c*8,c*8,state.k);const tx=hx+dx,ty=y+ud*(7+len);
+  return `<line x1="${hx}" y1="${y+ud*6}" x2="${tx}" y2="${ty-ud*3}" stroke="${C.mistD}" stroke-width="2.4"/><ellipse cx="${tx}" cy="${ty-ud*2}" rx="4.6" ry="3.4" fill="${state.att?C.aprD:C.mist}" stroke="${C.mistD}" stroke-width=".8"/>`;};
+ if(o.heads){o.heads.forEach(hd=>{const hx=X(hd.x);const st=headVis(hd);s+=drawHead(hx,hd.y,hd.ud,hd.c,st);});}
+ else{SA.rowsThick.forEach(y=>{for(const side of[-1,1])for(let x=0.14;x<=0.78;x+=0.08)for(const ud of[-1,1])s+=drawHead(X(side*x),y,ud,-side,{att:false,k:0.15});});
+  // neighbours heads (decorative)
+ }
+ // Z lines and M line
+ const zz=(x)=>{let d=`M${x},${fy0-6}`;for(let y=fy0-6,i=0;y<fy1+6;y+=12,i++)d+=` L${x+(i%2?-6:6)},${y+6}`;return `<path d="${d}" fill="none" stroke="${o.hl==='Z'?C.aprD:C.lavD}" stroke-width="${o.hl==='Z'?5:3.5}" stroke-linejoin="round"/>`;};
+ s+=zz(ZL)+zz(ZR);
+ s+=`<line x1="${cx}" y1="${fy0}" x2="${cx}" y2="${fy1}" stroke="${o.hl==='M'?C.aprD:C.mistD}" stroke-width="${o.hl==='M'?4:2}" stroke-dasharray="5 5"/>`;
+ // Ca ions
+ if(o.ca){const n=Math.round(o.ca/6);for(let i=0;i<n;i++){const x=(i*131+57)%600+20,y=96+((i*71)%140)+Math.sin(performance.now()/800+i)*3;s+=`<circle cx="${x}" cy="${y}" r="4" fill="url(#gHoney)" stroke="${C.honeyD}" stroke-width=".6"/>`;}}
+ // band labels
+ if(o.bands!==false&&o.labels!==false){const ly=bandY-8;const Hw=2*(half-SA.TN);
+  s+=L((ZL+X(-SA.TH))/2,ly,'I 帶','I band',{fs:16,bold:1,col:C.ink,up:1});
+  s+=L(X(-0.53),bandY+17,'A 帶','A band',{fs:14,bold:1,col:'#fff',one:1});
+  if(Hw>0.08)s+=L(cx,ly,'H 區','H zone',{fs:16,bold:1,col:C.mistD,up:1});
+  s+=L((ZR+X(SA.TH))/2,ly,'I 帶','I band',{fs:16,bold:1,up:1});
+  s+=L(ZL,fy1+26,'Z 線','Z line',{fs:15,col:C.lavD,bold:1});s+=L(ZR,fy1+26,'Z 線','Z line',{fs:15,col:C.lavD,bold:1});
+  s+=L(cx,fy1+26,'M 線','M line',{fs:15,col:C.mistD,bold:1});}
+ // sarcomere bracket
+ if(o.bracket!==false){const by=fy1+(S.lang==='bi'?52:42);s+=`<path d="M${ZL},${by-6} L${ZL},${by} L${ZR},${by} L${ZR},${by-6}" fill="none" stroke="${C.aprD}" stroke-width="2"/>`+TX(cx,by+(S.lang==='en'?18:18),tp('肌節長度 '+(2*half).toFixed(2)+' a.u.','Sarcomere '+(2*half).toFixed(2)+' a.u.'),{fs:14,col:C.aprD,bold:1});}
+ return s;}
+function headVis(hd){const p=ease(hd.p);switch(hd.s){case 0:return{att:false,k:1-ease((hd.p-0.35)/0.65)};case 1:return{att:hd.p>0.6,k:0};case 2:return{att:true,k:hd.p};case 3:return{att:true,k:1};case 4:return{att:hd.p<0.45,k:1};}}
+function measuresHTML(half,prev){const m=sarcMeasures(half);const f=v=>v.toFixed(2);
+ return `<div class="read" aria-live="off">
+ <div>${t('肌節長度','Sarcomere length')}<b class="chg">${f(m.sarc)}</b></div>
+ <div>${t('A 帶（粗肌絲長度）','A band (= thick filament)')}<b class="ok">${f(m.A)} ✓ ${t('不變','constant')}</b></div>
+ <div>${t('I 帶','I band')}<b class="chg">${f(m.I)}</b></div>
+ <div>${t('H 區','H zone')}<b class="chg">${f(m.H)}</b></div>
+ <div>${t('粗肌絲長度','Thick filament')}<b class="ok">${f(m.thick)} ✓</b></div>
+ <div>${t('細肌絲長度','Thin filament')}<b class="ok">${f(m.thin)} ✓</b></div></div>`;}
+
+/* ===== 1. Arm (life context) ===== */
+class ArmView{
+ constructor(host){this.host=host;this.f=0.15;this.playing=false;this.dir=1;
+  host.innerHTML=`<div class="fig"><svg viewBox="0 0 640 340" role="img" aria-label="${tp('手臂彎曲時肱二頭肌變短變粗','The biceps shortens and thickens as the elbow bends')}"></svg></div>
+  <div class="ctrls"><label class="inl" for="armR" style="min-width:120px">${t('手肘彎曲程度','Elbow flexion')}</label><input id="armR" type="range" min="0" max="100" value="15" style="flex:1;min-width:160px">
+  <button class="btn pri" data-a="lift">▶ ${t('舉起杯子','Lift the cup')}</button></div>`;
+  this.svg=host.querySelector('svg');this.r=host.querySelector('#armR');
+  this.r.addEventListener('input',()=>{this.f=this.r.value/100;this.playing=false;this.draw();});
+  host.querySelector('[data-a=lift]').addEventListener('click',()=>{this.playing=!this.playing;});
+  this.draw();}
+ tick(dt){if(!this.playing)return;this.f+=this.dir*dt*0.45*S.speed;if(this.f>=1){this.f=1;this.dir=-1;}if(this.f<=0.1){this.f=0.1;this.dir=1;this.playing=false;}this.r.value=Math.round(this.f*100);this.draw();}
+ draw(){const f=this.f;const sh={x:230,y:30},el={x:230,y:200};const phi=(60+100*f)*Math.PI/180;const dir={x:Math.sin(phi),y:Math.cos(phi)};
+  const hand={x:el.x+dir.x*150,y:el.y+dir.y*150};const ins={x:el.x+dir.x*34,y:el.y+dir.y*34};const org={x:258,y:58};
+  const len=Math.hypot(ins.x-org.x,ins.y-org.y);const rest=Math.hypot(258-(230+Math.sin(60*Math.PI/180)*34),58-(200+Math.cos(60*Math.PI/180)*34));
+  const short=clamp((rest-len)/(rest*0.5));const bul=16+34*short;
+  const mx=(org.x+ins.x)/2,my=(org.y+ins.y)/2;const nx=(ins.y-org.y)/len,ny=-(ins.x-org.x)/len;
+  let o=DEFS;
+  // torso hint
+  o+=`<path d="M120,10 Q170,0 215,30 L215,330 L120,330 Z" fill="${C.aprL}" opacity=".6"/>`;
+  // upper arm
+  o+=`<path d="M195,26 Q190,120 200,212 Q232,240 262,212 Q276,120 268,32 Q232,12 195,26Z" fill="${C.aprL}" stroke="${C.aprD}" stroke-width="1.5"/>`;
+  o+=`<line x1="${sh.x}" y1="${sh.y}" x2="${el.x}" y2="${el.y}" stroke="#EDE6D8" stroke-width="16" stroke-linecap="round"/><line x1="${sh.x}" y1="${sh.y}" x2="${el.x}" y2="${el.y}" stroke="#D8CDB8" stroke-width="2"/>`;
+  // forearm
+  const px=-dir.y,py=dir.x;o+=`<path d="M${el.x+px*30},${el.y+py*30} L${hand.x+px*18},${hand.y+py*18} L${hand.x-px*18},${hand.y-py*18} L${el.x-px*28},${el.y-py*28} Z" fill="${C.aprL}" stroke="${C.aprD}" stroke-width="1.5" stroke-linejoin="round"/>`;
+  o+=`<line x1="${el.x}" y1="${el.y}" x2="${hand.x}" y2="${hand.y}" stroke="#EDE6D8" stroke-width="12" stroke-linecap="round"/>`;
+  o+=`<circle cx="${el.x}" cy="${el.y}" r="14" fill="#F4EFE6" stroke="#D8CDB8"/>`;
+  // cup
+  o+=`<g transform="translate(${hand.x},${hand.y})"><circle r="17" fill="${C.apr}" stroke="${C.aprD}"/><path d="M-16,-22 L16,-22 L12,22 L-12,22Z" transform="translate(0,-34)" fill="${C.mistL}" stroke="${C.mistD}" stroke-width="1.5"/></g>`;
+  // biceps
+  o+=`<path d="M${org.x},${org.y} Q${mx+nx*bul*1.9},${my+ny*bul*1.9} ${ins.x},${ins.y} Q${mx-nx*6},${my-ny*6} ${org.x},${org.y}Z" fill="url(#gRose)" stroke="${C.roseD}" stroke-width="1.5"/>`;
+  for(let i=1;i<6;i++){const k=i/6;o+=`<path d="M${org.x},${org.y} Q${mx+nx*bul*1.9*k},${my+ny*bul*1.9*k} ${ins.x},${ins.y}" fill="none" stroke="${C.roseD}" stroke-opacity=".35" stroke-width="1"/>`;}
+  o+=`<line x1="${mx+nx*bul*1.3+10}" y1="${my+ny*bul*1.3}" x2="420" y2="120" stroke="${C.ink2}" stroke-width="1.2"/>`;
+  o+=L(500,110,'肱二頭肌','biceps (skeletal muscle)',{fs:20,bold:1,col:C.roseD});
+  o+=L(500,170,'肌肉長度（示意）','muscle length (schematic)',{fs:15,col:C.ink2});
+  o+=`<rect x="410" y="${S.lang==='bi'?196:186}" width="180" height="14" rx="7" fill="${C.paper2||'#EFE6D8'}"/><rect x="410" y="${S.lang==='bi'?196:186}" width="${180*len/rest}" height="14" rx="7" fill="${C.rose}"/>`;
+  o+=L(500,S.lang==='bi'?236:226,short>0.5?'變短、變粗 → 把前臂拉上來':'放鬆、較長',short>0.5?'shorter & thicker → pulls the forearm up':'relaxed, longer',{fs:15,col:C.ink,bold:1});
+  o+=L(500,296,'肌肉只會「拉」，不會「推」','muscles pull, they never push',{fs:15,col:C.aprD});
+  this.svg.innerHTML=o;}
+}
+/* ===== 2. Muscle types ===== */
+function muscleTypesHTML(){const rows=[
+ ['骨骼肌','Skeletal','有橫紋、長管狀、多核','Striated, long tubular, multinucleate','隨意（受意識控制）','Voluntary','附著於骨骼','Attached to the skeleton','sk'],
+ ['平滑肌','Smooth','無橫紋、紡錘形、單核','Not striated, spindle-shaped, one nucleus','不隨意','Involuntary','內臟、血管、呼吸道管壁','Walls of internal organs, blood vessels, airways','sm'],
+ ['心肌','Cardiac','有橫紋、分支、單核','Striated, branched, one nucleus','不隨意','Involuntary','只在心臟','Heart only','ca']];
+ const pic={sk:`<svg viewBox="0 0 200 70" aria-hidden="true">${DEFS}<rect x="6" y="18" width="188" height="34" rx="17" fill="${C.rose}" opacity=".55" stroke="${C.roseD}"/>${Array.from({length:22},(_,i)=>`<line x1="${16+i*8}" y1="20" x2="${16+i*8}" y2="50" stroke="${C.roseD}" stroke-width="${i%2?1:2.2}" opacity=".6"/>`).join('')}${[30,80,130,170].map(x=>`<ellipse cx="${x}" cy="22" rx="7" ry="3.5" fill="${C.lavD}"/>`).join('')}</svg>`,
+ sm:`<svg viewBox="0 0 200 70" aria-hidden="true"><path d="M10,35 Q100,2 190,35 Q100,68 10,35Z" fill="${C.rose}" opacity=".55" stroke="${C.roseD}"/><ellipse cx="100" cy="35" rx="13" ry="6" fill="${C.lavD}"/></svg>`,
+ ca:`<svg viewBox="0 0 200 70" aria-hidden="true"><path d="M8,30 L80,30 L100,12 L190,12 L190,30 L110,30 L110,46 L190,46 L190,62 L100,62 L80,44 L8,44Z" fill="${C.rose}" opacity=".55" stroke="${C.roseD}"/>${Array.from({length:20},(_,i)=>`<line x1="${14+i*9}" y1="${i>9?14:32}" x2="${14+i*9}" y2="${i>9?28:42}" stroke="${C.roseD}" opacity=".6"/>`).join('')}<ellipse cx="45" cy="37" rx="8" ry="4" fill="${C.lavD}"/></svg>`};
+ return `<div class="grid3">${rows.map(r=>`<button class="cardflip" aria-pressed="false" data-mt="${r[8]}"><b>${t(r[0],r[1])}</b>${pic[r[8]]}<div class="mt-d" hidden>
+ <div><b>${t('外觀','Appearance')}：</b>${t(r[2],r[3])}</div><div><b>${t('控制','Control')}：</b>${t(r[4],r[5])}</div><div><b>${t('位置','Where')}：</b>${t(r[6],r[7])}</div></div>
+ <div class="muted mt-h" style="font-size:13px">${t('點一下看特徵','Tap to see features')}</div></button>`).join('')}</div>`;}
+function bindMuscleTypes(root){root.querySelectorAll('[data-mt]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.mt-d').hidden=!on;b.querySelector('.mt-h').hidden=on;}));}
+/* ===== 3. Layered zoom ===== */
+const ZL_NAMES=[['人體肌肉','Muscle in the body'],['肌肉 → 肌纖維束','Muscle → bundles of fibers'],['肌纖維束 → 肌纖維','Bundle → muscle fibers'],['肌纖維（一個多核大細胞）','Muscle fiber (one multinucleate cell)'],['肌原纖維','Myofibril'],['肌節','Sarcomere'],['粗肌絲與細肌絲','Thick & thin filaments']];
+const ZL_TXT=[
+ ['我們從手臂上的肱二頭肌開始，切開它看看裡面。','Start with the biceps in the arm, and cut it open.'],
+ ['一整塊肌肉由許多「肌纖維束」組成。','A whole muscle is made of bundles of muscle fibers.'],
+ ['每一束裡有很多條肌纖維（muscle fiber）。','Each bundle holds many muscle fibers.'],
+ ['一條肌纖維就是一個大型多核細胞，裡面塞滿肌原纖維（myofibril）。','One muscle fiber is a single large multinucleate cell, packed with myofibrils.'],
+ ['肌原纖維周圍包著粒線體與肌漿網（SR，特化的平滑內質網，儲存 Ca²⁺），由一節節肌節重複排列。','Myofibrils are surrounded by mitochondria and the sarcoplasmic reticulum (SR, a specialized smooth ER that stores Ca²⁺) and are built from repeating sarcomeres.'],
+ ['肌節由規律排列的細肌絲與粗肌絲構成。','A sarcomere is a regular array of thin and thick filaments.'],
+ ['細肌絲＝兩條扭轉的肌動蛋白鏈＋原肌凝蛋白＋肌鈣蛋白；粗肌絲＝許多肌凝蛋白，球狀頭部朝外。','Thin filament = two twisted actin chains + tropomyosin + troponin; thick filament = many myosin molecules with globular heads pointing outward.']];
+function filamentCloseup(hl){let o='';const y1=120,y2=250;
+ for(let r=0;r<2;r++)for(let i=0;i<16;i++){const x=20+i*40+(r?20:0);const yy=y1+(r?14:-6)+Math.sin(i*0.7)*3;o+=`<ellipse cx="${x}" cy="${yy}" rx="22" ry="16" fill="url(#${r?'gSage2':'gSage'})" stroke="${hl==='actin'?C.aprD:C.sageD}" stroke-width="${hl==='actin'?2.5:1}"/>`;}
+ [120,240,360,480,600].forEach(x=>o+=`<ellipse cx="${x}" cy="${y1+22}" rx="8" ry="5" fill="#4F6E52" stroke="${hl==='site'?C.aprD:'none'}" stroke-width="3"/>`);
+ let d='';for(let x=0;x<=640;x+=10)d+=(x?'L':'M')+x+','+(y1+20+Math.sin(x/40)*3).toFixed(1);
+ o+=`<path d="${d}" stroke="${hl==='tm'?C.aprD:C.lavD}" stroke-width="${hl==='tm'?13:10}" fill="none" stroke-linecap="round"/>`;
+ [60,300,540].forEach(x=>o+=`<ellipse cx="${x}" cy="${y1+18}" rx="18" ry="13" fill="url(#gRose)" stroke="${hl==='tn'?C.aprD:C.roseD}" stroke-width="${hl==='tn'?3:1.2}"/>`);
+ o+=`<rect x="0" y="${y2}" width="640" height="26" rx="13" fill="url(#gRod)" stroke="${hl==='myosin'?C.aprD:C.mistD}" stroke-width="${hl==='myosin'?2.5:1}"/>`;
+ for(let x=40;x<640;x+=70){o+=`<line x1="${x}" y1="${y2+2}" x2="${x+26}" y2="${y2-44}" stroke="${C.mistD}" stroke-width="8" stroke-linecap="round"/><ellipse cx="${x+34}" cy="${y2-56}" rx="20" ry="13" transform="rotate(-55 ${x+34} ${y2-56})" fill="url(#gMist)" stroke="${hl==='head'?C.aprD:C.mistD}" stroke-width="${hl==='head'?3:1.2}"/>`;}
+ o+=L(110,62,'細肌絲','thin filament',{fs:17,bold:1,col:C.sageD,one:1});
+ return o;}
+function zoomLevel(i){let o='';const W=640,Hh=360;
+ switch(i){
+ case 0:{o+=`<path d="M200,20 Q160,190 210,330 L330,330 Q380,190 340,20Z" fill="${C.aprL}" stroke="${C.aprD}" stroke-width="1.5"/><path d="M228,60 Q190,170 236,280 Q270,300 300,280 Q330,170 300,60 Q262,40 228,60Z" fill="url(#gRose)" stroke="${C.roseD}"/>`;
+  for(let k=1;k<6;k++)o+=`<path d="M${236+k*12},62 Q${222+k*10},170 ${244+k*10},282" stroke="${C.roseD}" stroke-opacity=".35" fill="none"/>`;
+  o+=`<ellipse cx="266" cy="170" rx="34" ry="14" fill="none" stroke="${C.ink}" stroke-dasharray="4 4"/>`+L(470,140,'肱二頭肌（骨骼肌）','biceps (skeletal muscle)',{fs:20,bold:1,col:C.roseD})+L(470,215,'虛線＝切開的剖面','dashed = cross-section',{fs:15,col:C.ink2});break;}
+ case 1:{o+=`<circle cx="260" cy="180" r="150" fill="${C.rose}" fill-opacity=".35" stroke="${C.roseD}" stroke-width="3"/>`;
+  const bs=[[200,120],[300,110],[350,190],[300,265],[200,250],[160,180],[255,185]];bs.forEach(([x,y],k)=>{o+=`<circle cx="${x}" cy="${y}" r="46" fill="${C.rose}" fill-opacity=".55" stroke="${C.roseD}" stroke-width="2"/>`;for(let a=0;a<14;a++){const rr=a<6?16:32,an=a*(a<6?60:30)*Math.PI/180;o+=`<circle cx="${x+Math.cos(an)*rr}" cy="${y+Math.sin(an)*rr}" r="8" fill="#F1D5CE" stroke="${C.roseD}" stroke-width=".8"/>`;}});
+  o+=L(520,120,'肌肉','muscle',{fs:20,bold:1,col:C.roseD})+L(520,200,'肌纖維束','bundle of muscle fibers',{fs:18,bold:1,col:C.ink});o+=`<line x1="440" y1="196" x2="350" y2="190" stroke="${C.ink2}"/>`;break;}
+ case 2:{o+=`<circle cx="190" cy="180" r="140" fill="${C.rose}" fill-opacity=".45" stroke="${C.roseD}" stroke-width="3"/>`;for(let a=0;a<36;a++){const rr=20+((a*37)%110),an=a*2.4;o+=`<circle cx="${190+Math.cos(an)*rr}" cy="${180+Math.sin(an)*rr}" r="17" fill="#F1D5CE" stroke="${C.roseD}"/>`;}
+  o+=`<path d="M240,150 L600,150 Q620,180 600,210 L240,210Z" fill="#F1D5CE" stroke="${C.roseD}" stroke-width="2"/><ellipse cx="240" cy="180" rx="12" ry="30" fill="#E9C6BE" stroke="${C.roseD}"/>`;for(let x=270;x<600;x+=12)o+=`<line x1="${x}" y1="152" x2="${x}" y2="208" stroke="${C.roseD}" stroke-opacity=".35"/>`;
+  o+=L(430,110,'一條肌纖維','one muscle fiber',{fs:19,bold:1,col:C.roseD,bg:'#FFFDF9'});break;}
+ case 3:{o+=`<path d="M60,90 L590,90 Q630,180 590,270 L60,270Z" fill="#F4DED8" stroke="${C.roseD}" stroke-width="2"/><ellipse cx="60" cy="180" rx="40" ry="90" fill="#EED0C8" stroke="${C.roseD}"/>`;
+  for(let a=0;a<22;a++){const an=a*2.4,rr=12+((a*29)%66);o+=`<circle cx="${60+Math.cos(an)*rr*0.42}" cy="${180+Math.sin(an)*rr}" r="9" fill="${C.sageL}" stroke="${C.sageD}" stroke-width=".8"/>`;}
+  for(let x=110;x<590;x+=10)o+=`<line x1="${x}" y1="94" x2="${x}" y2="266" stroke="${C.lavD}" stroke-opacity="${(x/10)%2?0.15:0.4}" stroke-width="2"/>`;
+  [150,290,430,540].forEach((x,k)=>o+=`<ellipse cx="${x}" cy="${k%2?102:258}" rx="16" ry="7" fill="${C.lavD}"/>`);
+  o+=`<rect x="300" y="168" width="290" height="26" rx="13" fill="${C.sageL}" stroke="${C.sageD}" stroke-width="2"/>`;
+  o+=L(390,60,'多個細胞核（多核）','many nuclei (multinucleate)',{fs:16,bold:1,col:C.lavD,up:1})+L(445,226,'肌原纖維','myofibril',{fs:16,bold:1,col:C.sageD,one:1,bg:'#F4DED8'});break;}
+ case 4:{// SR mesh + mitochondria + myofibril
+  o+=`<rect x="20" y="140" width="600" height="80" rx="40" fill="#F7F1EA" stroke="${C.sageD}" stroke-width="2"/>`;
+  for(let k=0;k<4;k++){const z=20+k*170;o+=`<rect x="${z+40}" y="142" width="90" height="76" fill="${C.lavD}" opacity=".55"/><rect x="${z+75}" y="142" width="20" height="76" fill="${C.lav}" opacity=".9"/><line x1="${z}" y1="140" x2="${z}" y2="220" stroke="${C.lavD}" stroke-width="3"/>`;}
+  o+=`<line x1="${620}" y1="140" x2="620" y2="220" stroke="${C.lavD}" stroke-width="3"/>`;
+  let mesh='';for(let x=30;x<610;x+=40)mesh+=`<path d="M${x},128 q20,-16 40,0" fill="none"/><path d="M${x},232 q20,16 40,0" fill="none"/>`;o+=`<g stroke="${C.lavD}" stroke-width="4" opacity=".7">${mesh}</g><rect x="20" y="108" width="600" height="18" rx="9" fill="url(#gLav)" stroke="${C.lavD}" opacity=".8"/><rect x="20" y="234" width="600" height="18" rx="9" fill="url(#gLav)" stroke="${C.lavD}" opacity=".8"/>`;
+  [90,330,520].forEach(x=>o+=`<ellipse cx="${x}" cy="290" rx="44" ry="20" fill="url(#gApr)" stroke="${C.aprD}"/><path d="M${x-32},290 q8,-12 16,0 t16,0 t16,0 t16,0" stroke="${C.aprD}" fill="none"/>`);
+  o+=`<path d="M190,82 L190,76 L360,76 L360,82" stroke="${C.aprD}" fill="none" stroke-width="2"/>`;
+  o+=L(275,58,'一個肌節（Z 線到 Z 線）','one sarcomere',{fs:16,bold:1,col:C.aprD,up:1})+L(480,40,'肌漿網 SR（儲存 Ca^{2+}）','sarcoplasmic reticulum (stores Ca^{2+})',{fs:15,bold:1,col:C.lavD})+L(210,340,'粒線體（製造 ATP）','mitochondria (make ATP)',{fs:15,bold:1,col:C.aprD});break;}
+ case 5:{o+=`<g transform="translate(0,20)">${drawSarc({half:SA.REST,bands:true,labels:true,bracket:false,mol:false})}</g>`;
+  o+=L(320,340,'細肌絲（綠）與粗肌絲（藍）規律交錯','thin (green) and thick (blue) filaments interdigitate',{fs:15,col:C.ink2,one:1});break;}
+ case 6:{o+=filamentCloseup();
+  o+=L(150,172,'肌動蛋白（兩條扭轉鏈）','actin (two twisted chains)',{fs:15,bold:1,col:C.sageD,one:1,bg:'#FFFDF9'})+L(330,90,'原肌凝蛋白','tropomyosin',{fs:15,bold:1,col:C.lavD,one:1,bg:'#FFFDF9'})+L(540,90,'肌鈣蛋白','troponin',{fs:15,bold:1,col:C.roseD,one:1,bg:'#FFFDF9'})+L(320,315,'粗肌絲：許多肌凝蛋白，球狀頭部朝外','thick filament: many myosins, globular heads outward',{fs:15,bold:1,col:C.mistD,one:1});break;}
+ }
+ return o;}
+const ZL_FOCUS=[[226,150,80,40],[154,74,92,92],[400,150,120,60],[300,168,120,26],[190,140,170,80],[170,120,150,90],null];
+class ZoomView{
+ constructor(host){this.host=host;this.lv=0;this.tr=null;
+  host.innerHTML=`<div class="fig"><svg viewBox="0 0 640 360" role="img"></svg><div class="tag">${B.model()}</div></div>
+  <div class="ctrls"><button class="btn" data-z="out" aria-label="${tp('縮小一層','Zoom out one level')}">－ ${t('縮小','Zoom out')}</button>
+  <input type="range" min="0" max="6" step="1" value="0" aria-label="${tp('放大層級','Zoom level')}" style="flex:1;min-width:140px">
+  <button class="btn pri" data-z="in" aria-label="${tp('放大一層','Zoom in one level')}">＋ ${t('放大','Zoom in')}</button></div>
+  <div class="row crumbs" aria-label="${tp('層級路徑','Level path')}"></div><div class="caption" aria-live="polite"></div>`;
+  this.svg=host.querySelector('svg');this.rng=host.querySelector('input');
+  host.querySelector('[data-z=in]').onclick=()=>this.go(this.lv+1);host.querySelector('[data-z=out]').onclick=()=>this.go(this.lv-1);
+  this.rng.oninput=()=>this.go(+this.rng.value,true);this.draw();this.ui();}
+ go(n,jump){n=clamp(n,0,6);if(n===this.lv)return;
+  if(Math.abs(n-this.lv)===1&&!jump){this.tr={from:this.lv,to:n,p:0};}else if(jump&&Math.abs(n-this.lv)===1){this.tr={from:this.lv,to:n,p:0};}else this.tr=null;
+  this.lv=n;this.ui();if(!this.tr)this.draw();}
+ ui(){this.rng.value=this.lv;const c=this.host.querySelector('.crumbs');
+  c.innerHTML=ZL_NAMES.map((n,i)=>`<button class="badge ${i===this.lv?'b-orig':'b-model'}" style="border:0;cursor:pointer" data-l="${i}" ${i===this.lv?'aria-current="true"':''}>${i?'⊃ ':''}${t(n[0],n[1])}</button>`).join('');
+  c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>this.go(+b.dataset.l,true));
+  this.host.querySelector('.caption').innerHTML=`<b>${t(ZL_NAMES[this.lv][0],ZL_NAMES[this.lv][1])}</b>：${t(ZL_TXT[this.lv][0],ZL_TXT[this.lv][1])} ${this.lv===0?B.ext():this.lv===6?B.pdf('3.4 (p.17)・3.5 (p.19)'):B.pdf('3.5 (p.19)')}`;
+  this.host.querySelector('[data-z=in]').disabled=this.lv===6;this.host.querySelector('[data-z=out]').disabled=this.lv===0;
+  this.svg.setAttribute('aria-label',tp('逐層放大：','Layered zoom: ')+tp(...ZL_NAMES[this.lv]));}
+ tick(dt){if(!this.tr)return;this.tr.p+=dt*1.4*S.speed;if(this.tr.p>=1){this.tr=null;}this.draw();}
+ draw(){if(!this.tr){this.svg.innerHTML=DEFS+zoomLevel(this.lv)+this.focusBox(this.lv);return;}
+  const {from,to}=this.tr,p=ease(this.tr.p);const lo=Math.min(from,to),hi=Math.max(from,to);const k=from<to?p:1-p;// k: 0 = showing lo, 1 = showing hi
+  const [fx,fy,fw,fh]=ZL_FOCUS[lo];const s=Math.min(640/fw,360/fh);const fcx=fx+fw/2,fcy=fy+fh/2;
+  const sc=Math.pow(s,k);const cx=lerp(fcx,320,k),cy=lerp(fcy,180,k);const sh=sc/s;
+  this.svg.innerHTML=DEFS+`<g transform="translate(${cx-fcx*sc},${cy-fcy*sc}) scale(${sc})" opacity="${1-clamp((k-0.35)/0.5)}">${zoomLevel(lo)}</g><g transform="translate(${cx-320*sh},${cy-180*sh}) scale(${sh})" opacity="${clamp((k-0.2)/0.6)}">${zoomLevel(hi)}</g>`;}
+ focusBox(i){const f=ZL_FOCUS[i];if(!f)return '';return `<rect x="${f[0]}" y="${f[1]}" width="${f[2]}" height="${f[3]}" rx="8" fill="none" stroke="${C.aprD}" stroke-width="2.5" stroke-dasharray="7 5"/>`+TX(f[0]+f[2]/2,f[1]+f[3]+18,tp('＋ 放大這裡','＋ zoom here'),{fs:13,col:C.aprD,bold:1,bg:'#FFFDF9'});}
+}
+
+/* ===== 6/8. Ca regulation stepper (activate / relax) ===== */
+const CAR_ACT=[
+ ['① 神經訊號刺激肌纖維','① A nerve signal stimulates the muscle fiber','pdf'],
+ ['② 肌漿網（SR）釋放 Ca²⁺ 到細胞質','② The SR releases Ca²⁺ into the cytoplasm','pdf'],
+ ['③ Ca²⁺ 與肌鈣蛋白結合 → 肌鈣蛋白改變形狀','③ Ca²⁺ binds troponin → troponin changes shape','pdf'],
+ ['④ 肌鈣蛋白帶動原肌凝蛋白移位','④ Troponin moves tropomyosin','pdf'],
+ ['⑤ 肌動蛋白上的肌凝蛋白結合位暴露','⑤ Myosin-binding sites on actin are exposed','pdf'],
+ ['⑥ 上膛的肌凝蛋白頭部與肌動蛋白結合（橫橋）','⑥ The cocked myosin head binds actin (cross-bridge)','pdf']];
+const CAR_REL=[
+ ['① Ca²⁺ 被主動運輸打回肌漿網（幫浦消耗 ATP）','① Ca²⁺ is actively pumped back into the SR (the pump uses ATP)','ext'],
+ ['② 細胞質 Ca²⁺ 下降，Ca²⁺ 從肌鈣蛋白上脫離','② Cytoplasmic Ca²⁺ falls; Ca²⁺ leaves troponin','inf'],
+ ['③ 原肌凝蛋白回到原位，重新遮住結合位','③ Tropomyosin moves back and covers the binding sites again','pdf'],
+ ['④ 頭部無法再結合 → 橫橋循環停止 → 肌肉放鬆','④ Heads can no longer bind → cycling stops → relaxation','pdf']];
+class CaRegView{
+ constructor(host,mode='act'){this.host=host;this.mode=mode;this.list=mode==='act'?CAR_ACT:CAR_REL;this.n=this.list.length;this.P=0;this.playing=false;this.stopAt=null;
+  host.innerHTML=`<div class="fig"><svg viewBox="0 0 640 340" role="img" aria-label="${tp(mode==='act'?'鈣離子調控肌肉收縮的步驟動畫':'肌肉放鬆的步驟動畫',mode==='act'?'Animation: Ca²⁺ control of contraction':'Animation: muscle relaxation')}"></svg><div class="tag">${B.model()}</div></div>
+  ${transportHTML('car')}<ol class="steps">${this.list.map((s,i)=>`<li>${t(s[0],s[1])} ${s[2]==='ext'?B.ext():s[2]==='inf'?B.inf():''}</li>`).join('')}</ol><div class="caption" aria-live="polite"></div>`;
+  this.svg=host.querySelector('svg');bindTransport(host,this);this.syncPlay();this.draw();}
+ play(){if(this.P>=this.n){this.P=0;}this.playing=!this.playing;this.stopAt=null;this.syncPlay();}
+ step(){if(this.P>=this.n){toast(tp('已到最後一步，可按重播','Last step — press Replay'));return;}this.stopAt=Math.floor(this.P+1e-6)+1;this.playing=true;this.syncPlay();}
+ back(){this.playing=false;this.P=Math.max(0,Math.ceil(this.P-1e-6)-1);this.syncPlay();this.draw();}
+ replay(){this.P=0;this.playing=true;this.stopAt=null;this.syncPlay();}
+ tick(dt){if(!this.playing)return;this.P+=dt*0.5*S.speed;if(this.stopAt!=null&&this.P>=this.stopAt){this.P=this.stopAt;this.playing=false;this.stopAt=null;this.syncPlay();}
+  if(this.P>=this.n){this.P=this.n;this.playing=false;this.syncPlay();}this.draw();}
+ draw(){const P=this.P,act=this.mode==='act';let o=DEFS;
+  const c01=x=>clamp(x);
+  // geometry
+  const srY=40,thinY=176,tkY=300;
+  o+=`<line x1="0" y1="14" x2="640" y2="14" stroke="${C.roseD}" stroke-width="3"/>`+L(600,32,'細胞膜','cell membrane',{fs:12,col:C.roseD,anc:'end',one:1});
+  o+=`<rect x="20" y="${srY}" width="600" height="46" rx="23" fill="url(#gLav)" stroke="${C.lavD}" stroke-width="2"/>`+L(32,srY+30,'肌漿網 SR','sarcoplasmic reticulum',{fs:15,bold:1,col:C.lavD,anc:'start',one:1,maxw:300});
+  let pulse=-1,glow=0,tn=0,tm=1,site=0,head=0,pump=0;
+  // ion positions: 6 ions
+  const home=i=>({x:360+i*40,y:srY+23}),free=i=>({x:90+i*90,y:118+((i*37)%30)}),onTn=i=>{const tx=[150,150,370,370,590,590][i];return{x:tx-8+(i%2)*16,y:thinY-38};};
+  let ions=[];
+  if(act){pulse=P<1?P:-1;glow=c01(P)*(1-c01(P-2));
+   for(let i=0;i<6;i++){let a=home(i),b=free(i),c=onTn(i),q;if(P<1)q=a;else if(P<2){const k=ease(P-1);q={x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k)};}else{const k=ease(P-2);q={x:lerp(b.x,c.x,k),y:lerp(b.y,c.y,k)};}ions.push(q);}
+   tn=c01(P-2);tm=1-ease(P-3);site=c01(P-4);head=ease(P-5);}
+  else{pump=c01(P*3)*(1-c01(P-2));
+   for(let i=0;i<6;i++){let q;if(i<3){const a=free(i+1),b=home(i);const k=ease(P);q={x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k)};}else{const a=onTn(i-1),b=home(i);const k=ease(P-1);q={x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k)};}ions.push(q);}
+   tn=1-c01(P-1);tm=ease(P-2);site=1-c01(P-2);head=0;}
+  if(pulse>=0){const x=pulse*640;o+=`<path d="M${x-40},14 Q${x-20},0 ${x},14 T${x+40},14" stroke="${C.aprD}" stroke-width="4" fill="none"/>`+L(clamp(x,150,490),110,'⚡ 神經訊號','⚡ nerve signal',{fs:15,bold:1,col:C.aprD,one:1,bg:'#FFFDF9'});}
+  if(glow>0)o+=`<rect x="20" y="${srY}" width="600" height="46" rx="23" fill="${C.honey}" opacity="${0.25*glow}"/>`;
+  if(pump>0){o+=`<circle cx="300" cy="${srY+46}" r="15" fill="url(#gMist)" stroke="${C.mistD}"/>`+chip('ATP',300,srY+84,0.9,pump)+L(250,srY+76,'Ca²⁺ 幫浦','Ca²⁺ pump',{fs:13,col:C.mistD,bold:1,anc:'end',one:1});}
+  // thin filament
+  for(let r=0;r<2;r++)for(let i=0;i<17;i++){const x=10+i*40+(r?20:0);o+=`<ellipse cx="${x}" cy="${thinY+(r?10:-8)}" rx="22" ry="15" fill="url(#${r?'gSage2':'gSage'})" stroke="${C.sageD}" stroke-width="1"/>`;}
+  [260,480].forEach(x=>{o+=`<ellipse cx="${x}" cy="${thinY+22}" rx="10" ry="6" fill="#4F6E52"/>`;if(site>0)o+=`<circle cx="${x}" cy="${thinY+22}" r="${12+6*site}" fill="none" stroke="${C.aprD}" stroke-width="3" opacity="${site}"/>`;});
+  const tmy=lerp(thinY-16,thinY+18,tm);let d='';for(let x=-10;x<=650;x+=10)d+=(x>-10?'L':'M')+x+','+(tmy+Math.sin(x/40)*2.5).toFixed(1);
+  o+=`<path d="${d}" stroke="${C.lavD}" stroke-width="11" fill="none" stroke-linecap="round"/>`;
+  [150,370,590].forEach(x=>{const sw=1+0.25*tn;o+=`<ellipse cx="${x}" cy="${tmy-6}" rx="${19*sw}" ry="${13/sw}" fill="url(#gRose)" stroke="${C.roseD}" stroke-width="1.3"/>`;});
+  ions.forEach(q=>o+=chip('Ca',q.x,q.y,1,1));
+  // thick + head
+  o+=`<rect x="0" y="${tkY}" width="640" height="26" rx="13" fill="url(#gRod)" stroke="${C.mistD}"/>`;
+  const px=220,py=tkY;const tipD={x:300,y:thinY+52},tipA={x:262,y:thinY+30};const tip={x:lerp(tipD.x,tipA.x,head),y:lerp(tipD.y,tipA.y,head)};
+  const ang=Math.atan2(py-tip.y,tip.x-px);const ln=Math.hypot(tip.x-px,tip.y-py);const hc={x:px+Math.cos(ang)*(ln-24),y:py-Math.sin(ang)*(ln-24)};
+  o+=`<line x1="${px}" y1="${py}" x2="${px+Math.cos(ang)*(ln-48)}" y2="${py-Math.sin(ang)*(ln-48)}" stroke="${C.mistD}" stroke-width="11" stroke-linecap="round"/><ellipse cx="${hc.x}" cy="${hc.y}" rx="34" ry="21" transform="rotate(${-ang*180/Math.PI} ${hc.x} ${hc.y})" fill="url(#gMist)" stroke="${C.mistD}" stroke-width="1.5"/>`;
+  o+=chip('ADP',hc.x-18,hc.y+32,0.9,1)+chip('Pi',hc.x+34,hc.y+32,0.9,1);
+  if(!act&&P>3){o+=`<g stroke="${C.red}" stroke-width="4"><line x1="250" y1="${thinY+40}" x2="274" y2="${thinY+64}"/><line x1="274" y1="${thinY+40}" x2="250" y2="${thinY+64}"/></g>`;}
+  // labels
+  o+=L(372,232,head>0.9?'橫橋形成！':(act?'上膛的頭部（ADP + Pᵢ）':'頭部無法結合'),head>0.9?'cross-bridge formed!':(act?'cocked head (ADP + Pᵢ)':'head cannot bind'),{fs:15,bold:1,col:head>0.9?C.aprD:C.mistD,anc:'start',bg:'#FFFDF9'});
+  o+=L(600,thinY-50,'肌鈣蛋白','troponin',{fs:13,bold:1,col:C.roseD,anc:'end',one:1,bg:'#FFFDF9'});
+  o+=L(80,thinY+(tm>0.5?60:-34),tm>0.5?'原肌凝蛋白遮住結合位':'原肌凝蛋白移開',tm>0.5?'tropomyosin covers sites':'tropomyosin moved',{fs:13,bold:1,col:C.lavD,anc:'start',one:1,bg:'#FFFDF9',maxw:260});
+  this.svg.innerHTML=o;
+  const idx=Math.min(this.n-1,Math.max(0,Math.ceil(P-1e-6)-1));const done=P>=this.n;
+  this.host.querySelectorAll('.steps li').forEach((li,i)=>{li.classList.toggle('on',!done&&i===idx&&(this.playing||P>0)||(done&&i===this.n-1));li.classList.toggle('done',i<idx);});
+  const s=this.list[idx];const capKey=idx+'|'+done+'|'+(P>0);
+  if(this.capKey!==capKey){this.capKey=capKey;this.host.querySelector('.caption').innerHTML=P===0&&!this.playing?t('按「播放」或「下一步」開始。','Press Play or Step to begin.'):t(s[0],s[1])+(act?(idx===5?t('　→ 接下來進入橫橋循環。','　→ the cross-bridge cycle begins.'):''):(idx===3?t('　（注意：放鬆不是單純「停止 ATP」；沒有 ATP 反而會屍僵。）','　(Note: relaxation is not simply "stopping ATP" — no ATP causes rigor.)'):''));}}
+}
+/* ===== 4. Anatomy explorer ===== */
+const ANAT=[
+ {k:'Z',zh:'Z 線',en:'Z line',src:'ext',dz:'肌節的兩端邊界；細肌絲由 Z 線向中央伸出。',de:'Boundary at each end of a sarcomere; thin filaments extend from it toward the center.'},
+ {k:'M',zh:'M 線',en:'M line',src:'ext',dz:'肌節正中央，粗肌絲在此固定。',de:'Middle of the sarcomere, where thick filaments are anchored.'},
+ {k:'A',zh:'A 帶',en:'A band',src:'ext',dz:'粗肌絲所佔的整段長度（較暗）。收縮時長度不變。',de:'The full length of the thick filaments (dark). Its length does not change in contraction.'},
+ {k:'I',zh:'I 帶',en:'I band',src:'ext',dz:'只有細肌絲、沒有粗肌絲的區域（較亮），跨在 Z 線兩側。收縮時變窄。',de:'Region with thin filaments only (light), spanning a Z line. Narrows during contraction.'},
+ {k:'H',zh:'H 區',en:'H zone',src:'ext',dz:'A 帶中央只有粗肌絲、沒有細肌絲的區域。收縮時變窄，甚至消失。',de:'Central part of the A band with thick filaments only. Narrows (may disappear) in contraction.'},
+ {k:'thick',zh:'粗肌絲（肌凝蛋白）',en:'Thick filament (myosin)',src:'pdf',dz:'由許多肌凝蛋白分子組成，球狀頭部朝外。',de:'Many myosin molecules with globular heads pointing outward.'},
+ {k:'thin',zh:'細肌絲（肌動蛋白）',en:'Thin filament (actin)',src:'pdf',dz:'兩條扭轉的肌動蛋白鏈，原肌凝蛋白纏繞其上，每隔一段結合肌鈣蛋白。',de:'Two twisted chains of actin, with tropomyosin wound along it and troponin bound at intervals.'},
+ {k:'actin',zh:'肌動蛋白',en:'Actin',src:'pdf',dz:'細肌絲主體；即細胞骨架中的微絲（約 7 nm、兩股扭轉）。',de:'Main part of the thin filament; the same as cytoskeletal microfilaments (~7 nm, twisted double chain).'},
+ {k:'tm',zh:'原肌凝蛋白',en:'Tropomyosin',src:'pdf',dz:'沿肌動蛋白纏繞；放鬆時遮住肌凝蛋白結合位。',de:'Wound along actin; covers the myosin-binding sites at rest.'},
+ {k:'tn',zh:'肌鈣蛋白',en:'Troponin',src:'pdf',dz:'Ca²⁺ 的結合對象；結合 Ca²⁺ 後改變形狀並推動原肌凝蛋白。',de:'Binds Ca²⁺; then changes shape and moves tropomyosin.'},
+ {k:'site',zh:'肌凝蛋白結合位',en:'Myosin-binding site',src:'pdf',dz:'肌動蛋白上的位置，暴露後肌凝蛋白頭部才能結合。',de:'Sites on actin; myosin heads can bind only once they are exposed.'},
+ {k:'head',zh:'肌凝蛋白頭部',en:'Myosin head',src:'pdf',dz:'結合肌動蛋白形成橫橋，並以動力衝程拉動細肌絲。',de:'Binds actin to form a cross-bridge and pulls the thin filament in the power stroke.'}];
+class AnatomyView{
+ constructor(host){this.host=host;this.sel='A';
+  host.innerHTML=`<div class="fig"><svg class="s1" viewBox="0 0 640 330" role="img" aria-label="${tp('肌節構造','Sarcomere structure')}"></svg></div>
+  <div class="row" role="group" style="margin-top:10px" aria-label="${tp('選擇構造','Choose a structure')}">${ANAT.map(a=>`<button class="btn" data-k="${a.k}" aria-pressed="false">${t(a.zh,a.en)}</button>`).join('')}</div>
+  <div class="card info" style="margin:10px 0" aria-live="polite"></div><div class="fig"><svg class="s2" viewBox="0 0 640 340" role="img" aria-label="${tp('肌絲分子構造','Filament molecules')}"></svg></div>`;
+  host.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{this.sel=b.dataset.k;this.draw();});this.draw();}
+ draw(){const a=ANAT.find(x=>x.k===this.sel);const sarcK=['Z','M','A','I','H','thick','thin'].includes(a.k)?a.k:null;const molK=['actin','tm','tn','site','head'].includes(a.k)?a.k:(a.k==='thick'?'myosin':null);
+  this.host.querySelector('.s1').innerHTML=DEFS+`<g transform="translate(0,6)">${drawSarc({half:SA.REST,hl:sarcK,bracket:false})}</g>`;
+  this.host.querySelector('.s2').innerHTML=DEFS+filamentCloseup(molK)+L(150,172,'肌動蛋白','actin',{fs:15,bold:1,col:C.sageD,one:1,bg:'#FFFDF9'})+L(330,90,'原肌凝蛋白','tropomyosin',{fs:15,bold:1,col:C.lavD,one:1,bg:'#FFFDF9'})+L(540,90,'肌鈣蛋白','troponin',{fs:15,bold:1,col:C.roseD,one:1,bg:'#FFFDF9'})+L(470,180,'結合位','binding site',{fs:14,bold:1,col:'#4F6E52',one:1,bg:'#FFFDF9'})+L(320,315,'肌凝蛋白頭部','myosin heads',{fs:15,bold:1,col:C.mistD,one:1});
+  this.host.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===this.sel));
+  this.host.querySelector('.info').innerHTML=`<h3 style="margin-top:0">${t(a.zh,a.en)}</h3><p>${t(a.dz,a.de)}</p>${a.src==='ext'?B.ext():B.pdf('3.5 (p.19)')}`;}
+}
+/* ===== before/after compare ===== */
+class CompareView{
+ constructor(host){this.host=host;this.k=0;this.playing=false;this.dir=1;
+  host.innerHTML=`<div class="fig"><svg viewBox="0 0 640 800" role="img" aria-label="${tp('收縮前後對照','Before and after contraction')}"></svg><div class="tag">${B.model()}</div></div>
+  <div class="ctrls"><button class="btn pri" data-a="go">▶ ${t('播放收縮／放鬆對照','Animate contraction / relaxation')}</button></div>`;
+  this.svg=host.querySelector('svg');host.querySelector('[data-a=go]').onclick=()=>{this.playing=!this.playing;};this.draw();}
+ tick(dt){if(!this.playing)return;this.k+=this.dir*dt*0.4*S.speed;if(this.k>=1){this.k=1;this.dir=-1;this.playing=false;}if(this.k<=0){this.k=0;this.dir=1;this.playing=false;}this.draw();}
+ draw(){const half=lerp(SA.REST,SA.MIN,ease(this.k));let o=DEFS;
+  o+=L(20,22,'放鬆（參考）','Relaxed (reference)',{fs:16,bold:1,anc:'start',one:1});
+  o+=`<g transform="translate(0,44)">${drawSarc({half:SA.REST,bracket:true})}</g>`;
+  o+=L(20,384,'收縮中（動畫）','Contracting (animated)',{fs:16,bold:1,anc:'start',one:1,col:C.aprD});
+  o+=`<g transform="translate(0,424)">${drawSarc({half,bracket:true})}</g>`;
+  const ax1=SA.cx-SA.TH*SA.u,ax2=SA.cx+SA.TH*SA.u;o+=`<line x1="${ax1}" y1="80" x2="${ax1}" y2="690" stroke="${C.aprD}" stroke-dasharray="4 6"/><line x1="${ax2}" y1="80" x2="${ax2}" y2="690" stroke="${C.aprD}" stroke-dasharray="4 6"/>`;
+  o+=L(320,762,'虛線：A 帶兩端位置始終對齊 → A 帶長度不變','dashed: A-band edges stay aligned → A band constant',{fs:14,col:C.aprD,bold:1});
+  this.svg.innerHTML=o;}
+}
+/* ===== 5. sarcomere slider ===== */
+class SarcSlider{
+ constructor(host){this.host=host;this.k=0;this.playing=false;this.dir=1;this.hl=null;
+  host.innerHTML=`<div class="fig"><svg viewBox="0 0 640 330" role="img" aria-label="${tp('肌節收縮放鬆滑桿示意','Sarcomere contraction slider')}"></svg><div class="tag">${B.model()}</div></div>
+  <div class="ctrls"><label for="ssr" class="inl">${t('放鬆','Relaxed')}</label><input id="ssr" type="range" min="0" max="100" value="0" style="flex:1;min-width:150px" aria-label="${tp('肌節收縮程度','Sarcomere contraction')}"><label class="inl">${t('收縮','Contracted')}</label>
+  <button class="btn pri" data-a="auto">▶ ${t('自動收縮／放鬆','Auto contract / relax')}</button></div>
+  <div class="row" role="group" aria-label="${tp('突顯區域','Highlight region')}">${[['A','A 帶','A band'],['I','I 帶','I band'],['H','H 區','H zone'],['thick','粗肌絲','thick filament'],['thin','細肌絲','thin filament']].map(x=>`<button class="btn" data-h="${x[0]}" aria-pressed="false">${t(x[1],x[2])}</button>`).join('')}</div>
+  <div class="meas"></div>`;
+  this.svg=host.querySelector('svg');this.r=host.querySelector('#ssr');this.r.oninput=()=>{this.k=this.r.value/100;this.playing=false;this.draw();};
+  host.querySelector('[data-a=auto]').onclick=()=>{this.playing=!this.playing;};
+  host.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{this.hl=this.hl===b.dataset.h?null:b.dataset.h;host.querySelectorAll('[data-h]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.h===this.hl));this.draw();});
+  this.draw();}
+ get half(){return lerp(SA.REST,SA.MIN,this.k);}
+ tick(dt){if(!this.playing)return;this.k+=this.dir*dt*0.35*S.speed;if(this.k>=1){this.k=1;this.dir=-1;}if(this.k<=0){this.k=0;this.dir=1;this.playing=false;}this.r.value=Math.round(this.k*100);this.draw();}
+ draw(){this.svg.innerHTML=DEFS+`<g transform="translate(0,6)">${drawSarc({half:this.half,hl:this.hl})}</g>`;this.host.querySelector('.meas').innerHTML=measuresHTML(this.half)+`<p class="muted" style="font-size:13px;margin:6px 0 0">${t('單位為示意單位（a.u.），非真實測量值。','Values are arbitrary units (a.u.), not real measurements.')}</p>`;}
+}
+
+/* ===== Mode B: virtual lab ===== */
+const LAB={ca:3,atp:true,half:SA.REST,heads:makeSarcHeads(),playing:true,manual:false,stim:null,simT:0,poe:{}};
+function labReset(keep=true){LAB.heads=makeSarcHeads();LAB.half=SA.REST;LAB.manual=false;LAB.stim=null;if(!keep){LAB.ca=3;LAB.atp=true;}}
+function labStatus(){const ex=caToExposed(LAB.ca);const att=LAB.heads.filter(headAttached).length;const n=LAB.heads.length;
+ let k='relax';if(LAB.manual)k='manual';else if(!LAB.atp&&att>0)k='rigor';else if(ex>0.3&&LAB.atp)k='run';else if(att>0)k='trans';
+ return {ex,att,n,k};}
+class LabView{
+ constructor(host){this.host=host;this.key='';
+  host.innerHTML=`<div class="lab"><div class="panel card" style="margin:0">
+  <h2>${t('控制台','Control panel')}</h2>${B.model()}
+  <h3><label for="caR">${t('Ca²⁺ 濃度（示意 %）','Ca²⁺ concentration (illustrative %)')}</label> <span class="timer" id="caV"></span></h3>
+  <input id="caR" type="range" min="0" max="100" value="${Math.round(LAB.ca)}">
+  <div class="row" style="margin-top:6px"><button class="btn" id="stimB">⚡ ${t('神經刺激一次','Single nerve stimulus')}</button></div>
+  <h3>${t('ATP 供應','ATP supply')}</h3><div class="switch"><button class="btn" id="atpB" aria-pressed="${LAB.atp}" aria-label="${tp('ATP 供應開關','ATP supply on/off')}"></button></div>
+  <h3>${t('情境預設','Presets')}</h3><div class="row">
+   <button class="btn" data-p="rest">${t('靜止','Resting')}</button><button class="btn" data-p="contract">${t('收縮','Contract')}</button>
+   <button class="btn" data-p="relax">${t('放鬆（Ca²⁺ 打回 SR）','Relax (Ca²⁺ back to SR)')}</button><button class="btn" data-p="rigor">${t('屍僵（ATP 耗盡）','Rigor (no ATP)')}</button></div>
+  <h3>${t('動畫控制','Playback')}</h3>${transportHTML('lab',{noBack:true})}
+  <h3><label for="manR">${t('手動肌節長度（暫停分子模擬）','Manual sarcomere length (pauses molecules)')}</label></h3>
+  <input id="manR" type="range" min="0" max="100" value="0" aria-label="${tp('手動收縮程度','Manual contraction')}">
+  <p class="muted" style="font-size:13px;margin:4px 0 0">${t('Ca²⁺ 與 ATP 的數值和速率皆為教學示意，非真實生理數據。','Ca²⁺/ATP values and rates are illustrative, not real physiological data.')}</p>
+  </div>
+  <div><div class="fig"><svg class="lsarc" viewBox="0 0 640 332" role="img" aria-label="${tp('肌節模擬','Sarcomere simulation')}"></svg></div>
+   <div class="status" id="labSt" aria-live="polite"></div><div id="labRead"></div>
+   <h3>${t('分子特寫：同一環境下的一個肌凝蛋白頭部','Close-up: one myosin head in the same conditions')}</h3><div id="labCy"></div></div></div>
+  <div class="card" style="margin-top:16px"><h2>${t('Predict → Observe → Explain 探究實驗','Predict → Observe → Explain experiments')}</h2><p class="muted">${t('先預測，再在上方實驗室觀察，最後選出最好的解釋。','Predict first, observe in the lab above, then choose the best explanation.')}</p><div id="poe"></div></div>`;
+  this.svg=host.querySelector('.lsarc');
+  this.cy=new CycleView(host.querySelector('#labCy'),{noControls:true,env:()=>({ca:LAB.ca,atp:LAB.atp})});this.cy.playing=LAB.playing;
+  const caR=host.querySelector('#caR');caR.oninput=()=>{LAB.ca=+caR.value;LAB.stim=null;};
+  host.querySelector('#stimB').onclick=()=>{LAB.stim={t:0};LAB.manual=false;LAB.playing=true;this.syncPlay();};
+  const atpB=host.querySelector('#atpB');atpB.onclick=()=>{LAB.atp=!LAB.atp;};
+  host.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>this.preset(b.dataset.p));
+  const man=host.querySelector('#manR');man.oninput=()=>{LAB.manual=true;LAB.half=lerp(SA.REST,SA.MIN,man.value/100);LAB.heads.forEach(hd=>{hd.s=0;hd.p=1;});};
+  bindTransport(host.querySelector('.panel'),this);this.syncPlay();
+  this.poe=new PoEView(host.querySelector('#poe'),this);this.draw(true);}
+ get playing(){return LAB.playing;} set playing(v){LAB.playing=v;}
+ preset(p){LAB.manual=false;LAB.stim=null;if(p==='rest'){labReset();LAB.ca=3;LAB.atp=true;}if(p==='contract'){LAB.ca=100;LAB.atp=true;}if(p==='relax'){LAB.ca=3;LAB.atp=true;}if(p==='rigor'){LAB.atp=false;LAB.ca=Math.max(LAB.ca,100);}
+  LAB.playing=true;this.syncPlay();
+  if(p==='rigor')toast(tp('死後 ATP 耗盡；此模擬同時設 Ca²⁺ 高（死後 Ca²⁺ 外漏屬延伸教學）','After death ATP runs out; Ca²⁺ is also set high here (post-mortem Ca²⁺ leak is extension content)'));}
+ play(){LAB.playing=!LAB.playing;this.stepping=false;this.syncPlay();}
+ step(){LAB.playing=false;this.cy.playing=false;this.cy.step();this.stepping=this.cy.playing;this.syncPlay();}
+ replay(){labReset();this.cy.replay();LAB.playing=true;this.syncPlay();}
+ tick(dt){const running=LAB.playing||this.stepping;
+  if(running){const d=dt*S.speed;LAB.simT+=d;
+   if(LAB.stim){const st=LAB.stim;st.t+=d;if(st.t<0.6)LAB.ca=Math.max(LAB.ca,lerp(LAB.ca,100,clamp(d*6)));else if(st.t<3.6)LAB.ca=100;else if(LAB.atp){LAB.ca=Math.max(2,LAB.ca-d*70);if(LAB.ca<=2.01)LAB.stim=null;}}
+   const ex=caToExposed(LAB.ca);let strokes=0;
+   if(!LAB.manual){for(const hd of LAB.heads){const over=Math.abs(hd.x)>=LAB.half-SA.TN-0.02;strokes+=stepHead(hd,d,{exposed:over?ex:0,atp:LAB.atp});}
+    if(strokes>0)LAB.half=Math.max(SA.MIN,LAB.half-strokes*0.0062);
+    const att=LAB.heads.some(headAttached);if(!att&&ex<0.3&&LAB.half<SA.REST)LAB.half=Math.min(SA.REST,LAB.half+d*0.07);}
+  }
+  if(!this.stepping)this.cy.playing=LAB.playing;else if(!this.cy.playing){this.stepping=false;}
+  this.cy.tick(dt);this.draw();}
+ draw(force){const st=labStatus();
+  this.svg.innerHTML=DEFS+`<g transform="translate(0,8)">${drawSarc({half:LAB.half,heads:LAB.manual?null:LAB.heads,ca:LAB.ca,exposed:st.ex})}</g>`;
+  const caV=this.host.querySelector('#caV');const caR=this.host.querySelector('#caR');if(document.activeElement!==caR)caR.value=Math.round(LAB.ca);caV.textContent=Math.round(LAB.ca)+'%';
+  const man=this.host.querySelector('#manR');if(document.activeElement!==man&&!LAB.manual)man.value=Math.round((SA.REST-LAB.half)/(SA.REST-SA.MIN)*100);
+  const key=[st.k,Math.round(st.ex*10),st.att,LAB.atp,LAB.half.toFixed(3),S.lang].join('|');if(key===this.key&&!force)return;this.key=key;
+  const atpB=this.host.querySelector('#atpB');atpB.setAttribute('aria-pressed',LAB.atp);atpB.innerHTML=LAB.atp?('🟢 '+t('ATP 供應中（按此關閉）','ATP on (tap to switch off)')):('⚪ '+t('ATP 已耗盡（按此開啟）','ATP off (tap to switch on)'));
+  const S2={run:['橫橋循環進行中：頭部反覆結合、拉動、脫離、上膛','Cross-bridge cycling: heads bind, pull, detach, re-cock'],relax:['循環停止：結合位被遮住，頭部上膛等待 → 肌肉放鬆','Cycling stopped: sites covered, heads wait cocked → relaxed'],
+   rigor:['循環卡住：沒有 ATP，頭部無法脫離 → 屍僵（僵硬）','Cycling stuck: no ATP, heads cannot detach → rigor (stiff)'],trans:['過渡中：已結合的頭部正在完成循環','Transition: attached heads are finishing their cycle'],manual:['手動模式：只示範肌絲滑動的幾何關係（分子模擬暫停）','Manual mode: geometry of sliding only (molecules paused)']}[st.k];
+  const el=this.host.querySelector('#labSt');el.className='status '+(st.k==='rigor'?'rigor':st.k==='run'?'run':'');el.innerHTML=t(S2[0],S2[1]);
+  this.host.querySelector('#labRead').innerHTML=`<div class="read">
+   <div>${t('肌鈣蛋白','Troponin')}<b>${st.ex>0.5?t('已結合 Ca²⁺','Ca²⁺ bound'):st.ex>0.15?t('部分結合','partly bound'):t('未結合 Ca²⁺','no Ca²⁺')}</b></div>
+   <div>${t('原肌凝蛋白','Tropomyosin')}<b>${st.ex>0.5?t('移開・結合位暴露','moved – sites exposed'):t('遮住結合位','covering sites')}</b></div>
+   <div>${t('附著的頭部','Heads attached')}<b>${st.att} / ${st.n}</b></div>
+   <div>ATP<b>${LAB.atp?t('充足','available'):t('耗盡','depleted')}</b></div></div>${measuresHTML(LAB.half)}`;}
+}
+/* ===== PoE experiments ===== */
+const POE=[
+ {id:'e1',zh:'實驗 1：提高 Ca²⁺（ATP 充足）',en:'Exp. 1: Raise Ca²⁺ (ATP available)',
+  setup:()=>{labReset();LAB.ca=100;LAB.atp=true;},
+  pq:['肌節收縮時，A 帶、I 帶、H 區會怎樣？','During contraction, what happens to the A band, I band and H zone?'],
+  pred:[['I 帶與 H 區變窄，A 帶不變','I band and H zone narrow; A band constant',1],['三者都變窄','All three narrow',0],['A 帶變窄，I 帶不變','A band narrows; I band constant',0]],
+  eq:['哪一個解釋最好？','Which explanation is best?'],
+  expl:[['細肌絲被拉向中央、與粗肌絲重疊增加；肌絲本身長度不變','Thin filaments are pulled toward the center and overlap more; filament lengths do not change',1,'',''],
+   ['肌動蛋白與肌凝蛋白本身縮短','Actin and myosin themselves shorten',0,'常見迷思：肌絲長度不變（看讀數：粗、細肌絲長度 ✓ 不變）。','Misconception: filament lengths stay constant (see readouts ✓).'],
+   ['Ca²⁺ 直接拉動細肌絲','Ca²⁺ pulls the thin filament directly',0,'Ca²⁺ 只是開關（結合肌鈣蛋白），拉動的是肌凝蛋白頭部。','Ca²⁺ is a switch (binds troponin); myosin heads do the pulling.']]},
+ {id:'e2',zh:'實驗 2：收縮中把 Ca²⁺ 降到 0（ATP 充足）',en:'Exp. 2: Drop Ca²⁺ to 0 during contraction (ATP available)',
+  setup:()=>{labReset();LAB.half=SA.MIN+0.03;LAB.ca=0;LAB.atp=true;},
+  pq:['Ca²⁺ 被移走後，肌節會怎樣？','After Ca²⁺ is removed, what happens to the sarcomere?'],
+  pred:[['放鬆，頭部不再結合','It relaxes; heads stop binding',1],['卡在收縮狀態變僵硬','It locks in a stiff, contracted state',0],['收縮得更快','It contracts faster',0]],
+  eq:['為什麼？','Why?'],
+  expl:[['原肌凝蛋白重新遮住結合位，頭部無法結合，循環停止','Tropomyosin covers the binding sites again, heads cannot bind, cycling stops',1,'',''],
+   ['ATP 被用完了','ATP ran out',0,'這個實驗 ATP 仍充足；缺 ATP 會造成僵硬，不是放鬆。','ATP is still available here; lack of ATP causes stiffness, not relaxation.'],
+   ['Ca²⁺ 是能量來源，沒了就沒力','Ca²⁺ is the energy source',0,'能量來自 ATP；Ca²⁺ 只負責調控（開關）。','Energy comes from ATP; Ca²⁺ only regulates (switch).']]},
+ {id:'e3',zh:'實驗 3：收縮中關閉 ATP',en:'Exp. 3: Switch ATP off during contraction',
+  setup:()=>{labReset();LAB.half=SA.REST-0.1;LAB.ca=100;LAB.atp=false;},
+  pq:['沒有 ATP 時，肌凝蛋白頭部會怎樣？','With no ATP, what happens to the myosin heads?'],
+  pred:[['頭部完成動力衝程後卡在肌動蛋白上，肌節固定不動','Heads finish the power stroke and stay stuck on actin; sarcomere fixed',1],['頭部立刻全部脫離，肌肉放鬆','All heads detach at once; muscle relaxes',0],['循環照常繼續','Cycling continues normally',0]],
+  eq:['為什麼？','Why?'],
+  expl:[['新的 ATP 結合才能讓頭部脫離；沒有 ATP 就無法脫離（屍僵）','A new ATP must bind for the head to detach; without ATP it cannot (rigor)',1,'',''],
+   ['ATP 是頭部結合肌動蛋白所必需','ATP is needed for the head to bind actin',0,'結合需要的是暴露的結合位（Ca²⁺），脫離才需要 ATP 結合。','Binding needs exposed sites (Ca²⁺); detaching needs ATP binding.'],
+   ['ATP 水解直接造成脫離','ATP hydrolysis directly causes detachment',0,'ATP「結合」造成脫離；「水解」使頭部重新上膛。','ATP binding causes detachment; hydrolysis re-cocks the head.']]},
+ {id:'e4',zh:'實驗 4：ATP 充足，但 Ca²⁺ 一直維持 0',en:'Exp. 4: ATP available but Ca²⁺ kept at 0',
+  setup:()=>{labReset();LAB.ca=0;LAB.atp=true;},
+  pq:['只有 ATP、沒有 Ca²⁺，肌肉會收縮嗎？','With ATP but no Ca²⁺, will the muscle contract?'],
+  pred:[['不會，頭部上膛但無法結合','No: heads are cocked but cannot bind',1],['會，因為有能量就能收縮','Yes, energy is enough',0],['會變成屍僵','It goes into rigor',0]],
+  eq:['Ca²⁺ 與 ATP 的角色差別是？','How do the roles of Ca²⁺ and ATP differ?'],
+  expl:[['Ca²⁺ 是「開關」（暴露結合位）；ATP 提供脫離與重新上膛','Ca²⁺ is the switch (exposes sites); ATP powers detachment and re-cocking',1,'',''],
+   ['兩者角色相同，都提供能量','Both supply energy',0,'Ca²⁺ 不提供能量。','Ca²⁺ does not supply energy.'],
+   ['ATP 會結合肌鈣蛋白','ATP binds troponin',0,'結合肌鈣蛋白的是 Ca²⁺。','Ca²⁺, not ATP, binds troponin.']]}];
+class PoEView{
+ constructor(host,lab){this.host=host;this.lab=lab;this.render();}
+ render(){this.host.innerHTML=POE.map((e,i)=>{const st=LAB.poe[e.id]||{};return `<div class="q" data-e="${i}"><div class="stem">${t(e.zh,e.en)}</div>
+  <div><b>1. Predict</b> — ${t(e.pq[0],e.pq[1])}</div>${e.pred.map((o,j)=>`<button class="opt ${st.pred===j?(o[2]?'right':'wrong'):''}" data-pr="${j}" ${st.pred!=null?'disabled':''} aria-pressed="${st.pred===j}">${t(o[0],o[1])}</button>`).join('')}
+  <div style="margin-top:8px"><b>2. Observe</b> — <button class="btn sage" data-ob ${st.pred==null?'disabled':''}>🔬 ${t('套用條件並在實驗室觀察','Apply conditions & observe in the lab')}</button> <span class="obs muted">${st.obs||''}</span></div>
+  <div style="margin-top:8px"><b>3. Explain</b> — ${t(e.eq[0],e.eq[1])}</div>${e.expl.map((o,j)=>`<button class="opt ${st.ex===j?(o[2]?'right':'wrong'):''}" data-xp="${j}" ${!st.obsDone||st.exOk?'disabled':''}>${t(o[0],o[1])}</button>`).join('')}
+  <div class="fbx">${st.fb||''}</div></div>`;}).join('');
+  this.host.querySelectorAll('[data-e]').forEach(div=>{const i=+div.dataset.e,e=POE[i];const st=LAB.poe[e.id]=LAB.poe[e.id]||{};
+   div.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{st.pred=+b.dataset.pr;this.render();});
+   div.querySelector('[data-ob]').onclick=()=>{e.setup();LAB.playing=true;this.lab.syncPlay();const before=sarcMeasures(LAB.half);const t0=LAB.simT;st.obs=tp('觀察中…','Observing…');this.render();
+    document.querySelector('.lab').scrollIntoView({behavior:'smooth',block:'start'});
+    const chk=()=>{if(!document.body.contains(div)&&!document.querySelector(`[data-e="${i}"]`))return;if(LAB.simT-t0<5){setTimeout(chk,250);return;}
+     const a=sarcMeasures(LAB.half),s=labStatus();const f=v=>v.toFixed(2);
+     const sk={run:tp('循環進行中','cycling'),relax:tp('放鬆','relaxed'),rigor:tp('屍僵','rigor'),trans:tp('過渡','transition'),manual:'manual'}[s.k];
+     st.obs=tp(`觀察結果：A 帶 ${f(before.A)}→${f(a.A)}；I 帶 ${f(before.I)}→${f(a.I)}；H 區 ${f(before.H)}→${f(a.H)}；附著頭部 ${s.att}/${s.n}；狀態：${sk}`,`Observed: A ${f(before.A)}→${f(a.A)}; I ${f(before.I)}→${f(a.I)}; H ${f(before.H)}→${f(a.H)}; heads attached ${s.att}/${s.n}; state: ${sk}`);
+     st.obsDone=true;const ok=e.pred[st.pred][2];st.fb=`<div class="fb ${ok?'good':'bad'}">${ok?t('✓ 你的預測與觀察一致。','✓ Your prediction matches the observation.'):t('✗ 你的預測與觀察不同，正確預測是：','✗ Your prediction differs. The correct prediction: ')+(ok?'':t(e.pred.find(x=>x[2])[0],e.pred.find(x=>x[2])[1]))}</div>`;this.render();};setTimeout(chk,250);};
+   div.querySelectorAll('[data-xp]').forEach(b=>b.onclick=()=>{const j=+b.dataset.xp,o=e.expl[j];st.ex=j;st.exOk=!!o[2];st.fb=(st.fb||'').split('<!--x-->')[0]+'<!--x-->'+`<div class="fb ${o[2]?'good':'bad'}">${o[2]?t('✓ 正確！','✓ Correct!'):t('✗ 錯因：'+o[3],'✗ Why not: '+o[4])+' '+t('再選一次。','Try again.')}</div>`;this.render();});});}
+}
+
+/* ===== Mode D: exam ===== */
+const Q16={stem:'16. Put these in order: power stroke; Ca²⁺ released from the SR; ATP binds the myosin head; Ca²⁺ binds troponin. After death no ATP is made: which step can no longer happen, and what happens to the muscle?',
+ ans:'16. Ca²⁺ released from the SR → Ca²⁺ binds troponin → power stroke → ATP binds the myosin head. Without ATP, ATP cannot bind the myosin head, so myosin cannot release actin; the muscle stays stiff (rigor mortis).',
+ items:[{k:'ps',en:'power stroke'},{k:'rel',en:'Ca²⁺ released from the SR'},{k:'atp',en:'ATP binds the myosin head'},{k:'tn',en:'Ca²⁺ binds troponin'}],key:['rel','tn','ps','atp']};
+const Q19={stem:'19. Which cytoskeletal element (a) forms the 9 + 2 core of a flagellum, (b) forms the nuclear lamina, (c) forms the contractile ring that pinches a dividing animal cell in two?',
+ ans:'19. (a) Microtubules (b) intermediate filaments (lamins) (c) microfilaments (actin).',parts:[['a','forms the 9 + 2 core of a flagellum','mt'],['b','forms the nuclear lamina','if'],['c','forms the contractile ring that pinches a dividing animal cell in two','mf']]};
+const QS={order:null,res16:null,p2:{},q19:{},mcq:{}};
+const MCQ=[
+ {tag:6,q:'Which protein does Ca²⁺ bind to start contraction?',o:[['tropomyosin','混淆：Ca²⁺ 結合的是肌鈣蛋白；原肌凝蛋白是被「推開」的那條。','Mix-up: Ca²⁺ binds troponin; tropomyosin is the strand that gets moved.'],['troponin',''],['myosin','肌凝蛋白結合的是肌動蛋白與 ATP，不是 Ca²⁺。','Myosin binds actin and ATP, not Ca²⁺.'],['actin','Ca²⁺ 不直接結合肌動蛋白。','Ca²⁺ does not bind actin directly.']],a:1},
+ {tag:7,q:'What directly causes the myosin head to detach from actin?',o:[['ATP hydrolysis','順序錯：水解發生在脫離之後，用來重新上膛。','Order error: hydrolysis comes after detachment and re-cocks the head.'],['Binding of a new ATP',''],['Release of Pᵢ','Pᵢ 釋放觸發的是動力衝程，不是脫離。','Pᵢ release triggers the power stroke, not detachment.'],['Ca²⁺ binding to troponin','Ca²⁺ 讓頭部「能結合」，與脫離無關。','Ca²⁺ lets heads bind; it does not cause detachment.']],a:1},
+ {tag:7,q:'The power stroke is triggered by:',o:[['the release of Pᵢ',''],['the binding of ATP','ATP 結合造成「脫離」。','ATP binding causes detachment.'],['Ca²⁺ release from the SR','這是上游的啟動步驟，不是動力衝程的直接觸發。','That is the upstream trigger, not the direct cause of the stroke.'],['ATP hydrolysis','水解讓頭部上膛（儲存能量），衝程發生在之後 Pᵢ 釋放時。','Hydrolysis cocks the head; the stroke happens later when Pᵢ is released.']],a:0},
+ {tag:5,q:'During contraction, the thin filaments:',o:[['shorten','迷思：肌絲長度不變，是滑動。','Misconception: filaments do not shorten; they slide.'],['slide toward the center of the sarcomere',''],['slide away from the center','方向錯：頭部把細肌絲拉向肌節中央。','Wrong direction: heads pull thin filaments toward the center.'],['are pulled by tropomyosin','拉動的是肌凝蛋白頭部。','Myosin heads do the pulling.']],a:1},
+ {tag:5,ext:1,q:'Which of these stays the same length during contraction?',o:[['the sarcomere','肌節會變短。','The sarcomere shortens.'],['the I band','I 帶變窄。','The I band narrows.'],['the A band',''],['the H zone','H 區變窄甚至消失。','The H zone narrows or disappears.']],a:2},
+ {tag:2,q:'Where is Ca²⁺ stored in a resting muscle fiber?',o:[['mitochondria','粒線體的主要工作是製造 ATP。','Mitochondria mainly make ATP.'],['the sarcoplasmic reticulum (SR)',''],['the nucleus','細胞核不是 Ca²⁺ 儲存處。','The nucleus is not the Ca²⁺ store.'],['the Golgi apparatus','高基氏體負責修飾與包裝蛋白質。','The Golgi modifies and packages proteins.']],a:1},
+ {tag:3,q:'A single muscle fiber is:',o:[['one large multinucleate cell',''],['a bundle of many cells','肌纖維束才是一束。','A bundle is a group of fibers.'],['one sarcomere','肌節是肌原纖維裡的重複單位。','A sarcomere is a repeating unit inside a myofibril.'],['an organelle that stores Ca²⁺','那是肌漿網（SR）。','That is the SR.']],a:0},
+ {tag:4,q:'Which list gives the parts of a thin filament?',o:[['actin, tropomyosin, troponin',''],['myosin and troponin','肌凝蛋白構成粗肌絲。','Myosin makes the thick filament.'],['actin and myosin','肌凝蛋白不在細肌絲上。','Myosin is not part of the thin filament.'],['tubulin and actin','微管蛋白（tubulin）構成微管。','Tubulin builds microtubules.']],a:0},
+ {tag:7,q:'What is the role of ATP hydrolysis in the cross-bridge cycle?',o:[['it detaches the head from actin','脫離是 ATP「結合」造成的。','Detachment is caused by ATP binding.'],['it re-cocks the head into the high-energy position',''],['it exposes the binding sites on actin','暴露結合位是 Ca²⁺→肌鈣蛋白→原肌凝蛋白。','Sites are exposed via Ca²⁺ → troponin → tropomyosin.'],['it binds troponin','結合肌鈣蛋白的是 Ca²⁺。','Ca²⁺ binds troponin.']],a:1},
+ {tag:8,q:'When Ca²⁺ is pumped back into the SR, what happens?',o:[['tropomyosin covers the binding sites again → relaxation',''],['myosin heads lock onto actin (rigor)','鎖住是缺 ATP 的結果。','Locking happens when ATP is missing.'],['the sarcomere shortens further','沒有 Ca²⁺ 就不會繼續循環。','Without Ca²⁺ cycling stops.'],['ATP is made','Ca²⁺ 回收不會產生 ATP。','Pumping Ca²⁺ back does not make ATP.']],a:0},
+ {tag:8,q:'Rigor mortis happens because:',o:[['Ca²⁺ cannot be released from the SR','重點是缺 ATP，不是 Ca²⁺ 釋放。','The key is lack of ATP, not Ca²⁺ release.'],['without ATP, myosin heads cannot detach from actin',''],['the filaments permanently shorten','肌絲長度不變；屍僵也不是永久的。','Filaments do not shorten; rigor is not permanent.'],['myosin can no longer bind actin','正好相反：頭部結合後放不開。','The opposite: heads stay bound and cannot let go.']],a:1},
+ {tag:2,q:'Which muscle type is striated, branched, has one nucleus and is involuntary?',o:[['skeletal','骨骼肌是多核、隨意。','Skeletal is multinucleate and voluntary.'],['smooth','平滑肌沒有橫紋。','Smooth muscle is not striated.'],['cardiac',''],['all three','只有心肌符合全部特徵。','Only cardiac fits every feature.']],a:2}];
+const CH_NAMES=[['生活情境','Story'],['先備知識','Prerequisites'],['逐層放大','Layered zoom'],['構造解說','Structures'],['滑動肌絲','Sliding filaments'],['Ca²⁺ 調控','Ca²⁺ control'],['橫橋循環','Cross-bridge cycle'],['放鬆與屍僵','Relaxation & rigor'],['Why・How・What if','Why・How・What if'],['術語與考題','Terms & exam']];
+function renderD(main){
+ main.innerHTML=`<div class="card"><h2>${t('D｜考試複習與測驗','D | Exam review & quiz')}</h2><p>${t('原始考題（逐字取自教材 PDF）與 AI 設計練習題分開標示。','Original exam items (verbatim from the source PDF) are labelled separately from AI-made practice.')}</p></div>
+ <div class="card" id="q16"></div><div class="card" id="q19"></div><div class="card" id="mcq"></div><div class="card" id="diag"></div>`;
+ renderQ16();renderQ19();renderMCQ();renderDiag();}
+function renderQ16(){const host=$('#q16');if(!QS.order){QS.order=['ps','atp','rel','tn'];}
+ const r=QS.res16;
+ host.innerHTML=`<h2>${t('原始 Q16：排序題','Original Q16: ordering')}</h2>${B.orig('PDF p.26（Unit 3 第 16 題）')}
+ <div class="verb" lang="en">${esc(Q16.stem)}</div>
+ <p class="muted" style="font-size:14px">${t('第 1 部分：拖曳卡片排序（手機可按住 ☰ 拖曳，或用 ▲▼ 按鈕／鍵盤方向鍵）。','Part 1: drag the cards into order (hold ☰ on touch, or use ▲▼ / arrow keys).')}</p>
+ <ol class="order" aria-label="${tp('可排序清單','Sortable list')}">${QS.order.map((k,i)=>{const it=Q16.items.find(x=>x.k===k);const cls=r?(Q16.key[i]===k?'right':'wrong'):'';return `<li data-k="${k}" class="${cls}" tabindex="0" aria-label="${tp('第'+(i+1)+'位：','Position '+(i+1)+': ')+it.en}"><span class="h" aria-hidden="true">☰</span><span class="pos">${i+1}</span><span class="t" lang="en">${it.en}</span><button class="btn mv" data-mv="-1" aria-label="${tp('上移','Move up')}" ${i===0?'disabled':''}>▲</button><button class="btn mv" data-mv="1" aria-label="${tp('下移','Move down')}" ${i===3?'disabled':''}>▼</button>${r?(Q16.key[i]===k?'✓':'✗'):''}</li>`;}).join('')}</ol>
+ <p class="muted" style="font-size:14px">${t('第 2 部分（題目後半；本軟體改為選擇作答，題幹與標準答案保留原文）：','Part 2 (second half of the item; answered by choice here — stem and official answer kept verbatim):')}</p>
+ <div class="q"><div class="stem" lang="en">After death no ATP is made: which step can no longer happen?</div>${Q16.items.map((it,j)=>`<button class="opt ${QS.p2.a===j&&r?(it.k==='atp'?'right':'wrong'):QS.p2.a===j?'':''}" data-p2a="${j}" aria-pressed="${QS.p2.a===j}" lang="en">${QS.p2.a===j&&!r?'● ':''}${it.en}</button>`).join('')}
+ <div class="stem" lang="en" style="margin-top:10px">…and what happens to the muscle?</div>${[['The muscle stays stiff, because myosin cannot release actin.',1],['The muscle relaxes, because there is no energy to contract.',0],['The muscle contracts more strongly.',0]].map((o,j)=>`<button class="opt ${QS.p2.b===j&&r?(o[1]?'right':'wrong'):''}" data-p2b="${j}" aria-pressed="${QS.p2.b===j}" lang="en">${QS.p2.b===j&&!r?'● ':''}${o[0]}</button>`).join('')}</div>
+ <div class="row"><button class="btn pri" id="g16">✔ ${t('批改','Grade')}</button><button class="btn" id="r16">↺ ${t('重新作答','Reset')}</button></div><div id="fb16" aria-live="polite"></div>`;
+ const ol=host.querySelector('.order');
+ ol.querySelectorAll('[data-mv]').forEach(b=>b.onclick=e=>{const li=b.closest('li');moveQ16(li.dataset.k,+b.dataset.mv,true);});
+ ol.querySelectorAll('li').forEach(li=>li.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();moveQ16(li.dataset.k,e.key==='ArrowUp'?-1:1,true,true);}}));
+ dragSort(ol);
+ host.querySelectorAll('[data-p2a]').forEach(b=>b.onclick=()=>{QS.p2.a=+b.dataset.p2a;QS.res16=null;renderQ16();});
+ host.querySelectorAll('[data-p2b]').forEach(b=>b.onclick=()=>{QS.p2.b=+b.dataset.p2b;QS.res16=null;renderQ16();});
+ host.querySelector('#g16').onclick=gradeQ16;host.querySelector('#r16').onclick=()=>{QS.order=['ps','atp','rel','tn'];QS.p2={};QS.res16=null;renderQ16();};
+ if(r)host.querySelector('#fb16').innerHTML=r.html;}
+function moveQ16(k,d,rerender,refocus){const i=QS.order.indexOf(k),j=i+d;if(j<0||j>3)return;[QS.order[i],QS.order[j]]=[QS.order[j],QS.order[i]];QS.res16=null;if(rerender){renderQ16();if(refocus){const li=$(`#q16 li[data-k="${k}"]`);li&&li.focus();}}}
+function dragSort(ol){let drag=null,startY=0,ph=null;
+ ol.querySelectorAll('.h').forEach(hd=>{hd.addEventListener('pointerdown',e=>{const li=hd.closest('li');drag=li;startY=e.clientY;li.classList.add('drag');hd.setPointerCapture(e.pointerId);e.preventDefault();});
+  hd.addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-startY;drag.style.transform=`translateY(${dy}px)`;
+   const items=[...ol.children];const idx=items.indexOf(drag);const hgt=drag.offsetHeight+8;
+   if(dy>hgt*0.6&&idx<items.length-1){ol.insertBefore(items[idx+1],drag);startY+=hgt;drag.style.transform=`translateY(${e.clientY-startY}px)`;}
+   else if(dy<-hgt*0.6&&idx>0){ol.insertBefore(drag,items[idx-1]);startY-=hgt;drag.style.transform=`translateY(${e.clientY-startY}px)`;}});
+  const end=()=>{if(!drag)return;drag.style.transform='';drag.classList.remove('drag');QS.order=[...ol.children].map(li=>li.dataset.k);QS.res16=null;drag=null;renderQ16();};
+  hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);});}
+function gradeQ16(){const o=QS.order,key=Q16.key;let n=0;o.forEach((k,i)=>{if(k===key[i])n++;});const fb=[];
+ const pos=k=>o.indexOf(k);
+ if(pos('tn')<pos('rel'))fb.push(t('Ca²⁺ 必須先從 SR 釋放，才能結合肌鈣蛋白。','Ca²⁺ must be released from the SR before it can bind troponin.'));
+ if(pos('ps')<pos('tn'))fb.push(t('動力衝程需要頭部先結合肌動蛋白，而結合位要等 Ca²⁺ 結合肌鈣蛋白、原肌凝蛋白移開後才暴露。','The power stroke needs the head bound to actin, which needs the sites exposed after Ca²⁺ binds troponin.'));
+ if(pos('atp')<pos('ps'))fb.push(t('ATP 結合讓頭部「脫離」，發生在動力衝程之後（不是之前觸發衝程）。','ATP binding makes the head detach — it comes after the power stroke, not before it.'));
+ const a=QS.p2.a,b=QS.p2.b;const p2a=a==null?null:Q16.items[a].k==='atp';const p2b=b==null?null:b===0;
+ if(p2a===false)fb.push(t('死後缺的是 ATP，所以「ATP 結合肌凝蛋白頭部」這一步無法發生。','After death ATP is missing, so “ATP binds the myosin head” is the step that cannot happen.'));
+ if(p2b===false)fb.push(t(b===1?'迷思：缺 ATP 不會讓肌肉放鬆；頭部放不開肌動蛋白，肌肉反而僵硬。':'缺 ATP 不會讓收縮更強；頭部只是卡住不動。',b===1?'Misconception: no ATP does not relax the muscle — heads cannot release actin, so it stays stiff.':'No ATP does not make it contract harder; the heads are simply stuck.'));
+ const tot=n+(p2a?1:0)+(p2b?1:0);
+ QS.res16={n,tot,html:`<div class="fb ${n===4&&p2a&&p2b?'good':'bad'}"><b>${t('得分','Score')}：${t('排序','Order')} ${n}/4；${t('第 2 部分','Part 2')} ${(p2a?1:0)+(p2b?1:0)}/2${a==null||b==null?t('（第 2 部分尚未作答完）',' (Part 2 not fully answered)'):''}</b>${fb.length?'<ul>'+fb.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>'+t('全部正確！','All correct!')+'</p>'}</div>
+ <h3>${t('教材標準答案（原文，PDF p.28）','Official answer (verbatim, PDF p.28)')}</h3><div class="verb" lang="en">${esc(Q16.ans)}</div>`};
+ QS.diag16=n<4||!p2a||!p2b;renderQ16();renderDiag();}
+function renderQ19(){const host=$('#q19');const opts=[['mt','Microtubules'],['mf','Microfilaments (actin filaments)'],['if','Intermediate filaments']];const done=QS.q19.done;
+ host.innerHTML=`<h2>${t('原始 Q19：細胞骨架（3.4 微絲回顧）','Original Q19: cytoskeleton (3.4 microfilament review)')}</h2>${B.orig('PDF p.27（Unit 3 第 19 題）')}
+ <div class="verb" lang="en">${esc(Q19.stem)}</div>
+ ${Q19.parts.map(p=>`<div class="q"><div class="stem" lang="en">(${p[0]}) ${p[1]}</div><div class="row">${opts.map(o=>{const sel=QS.q19[p[0]]===o[0];const cls=done&&sel?(o[0]===p[2]?'right':'wrong'):'';return `<button class="opt ${cls}" style="width:auto" data-q19="${p[0]}" data-v="${o[0]}" aria-pressed="${sel}" lang="en">${sel&&!done?'● ':''}${o[1]}</button>`;}).join('')}</div></div>`).join('')}
+ <div class="row"><button class="btn pri" id="g19">✔ ${t('批改','Grade')}</button></div><div id="fb19">${done?QS.q19.html:''}</div>`;
+ host.querySelectorAll('[data-q19]').forEach(b=>b.onclick=()=>{QS.q19[b.dataset.q19]=b.dataset.v;QS.q19.done=false;renderQ19();});
+ host.querySelector('#g19').onclick=()=>{let n=0;const fb=[];Q19.parts.forEach(p=>{if(QS.q19[p[0]]===p[2])n++;else if(p[0]==='c')fb.push(t('收縮環由微絲（肌動蛋白）構成——和肌肉細肌絲是同一種蛋白。','The contractile ring is made of microfilaments (actin) — the same protein as the muscle thin filament.'));else if(p[0]==='a')fb.push(t('鞭毛 9+2 核心是微管。','The 9+2 flagellar core is microtubules.'));else fb.push(t('核纖層由中間絲（lamins）構成。','The nuclear lamina is intermediate filaments (lamins).'));});
+  QS.q19.done=true;QS.q19.n=n;QS.q19.html=`<div class="fb ${n===3?'good':'bad'}"><b>${t('得分','Score')} ${n}/3</b>${fb.length?'<ul>'+fb.map(x=>'<li>'+x+'</li>').join('')+'</ul>':''}</div><h3>${t('教材標準答案（原文，PDF p.28）','Official answer (verbatim, PDF p.28)')}</h3><div class="verb" lang="en">${esc(Q19.ans)}</div>`;renderQ19();renderDiag();};}
+function renderMCQ(){const host=$('#mcq');
+ host.innerHTML=`<h2>${t('英文練習題（即時錯因分析）','English practice (instant error analysis)')}</h2>${B.ai()}<p class="muted" style="font-size:14px">${t('以下題目由 AI 依教材內容設計，不是教材原始考題；答案依據教材 3.5 內容判定。','These items were written by AI from the source content; they are not original exam items. Keys follow section 3.5 of the source.')}</p>
+ ${MCQ.map((m,i)=>{const a=QS.mcq[i];return `<div class="q" data-m="${i}"><div class="stem"><span lang="en">${i+1}. ${m.q}</span> ${m.ext?B.ext():''}</div>${m.o.map((o,j)=>`<button class="opt ${a!=null&&j===a?(j===m.a?'right':'wrong'):''} ${a!=null&&a!==m.a&&j===m.a&&QS.mcq['r'+i]?'right':''}" data-o="${j}" lang="en">${String.fromCharCode(65+j)}. ${o[0]}</button>`).join('')}
+ <div aria-live="polite">${a==null?'':a===m.a?`<div class="fb good">✓ ${t('正確！','Correct!')}</div>`:`<div class="fb bad">✗ ${t('錯因分析：'+m.o[a][1],'Error analysis: '+m.o[a][2])} <button class="btn" data-show="${i}">${t('顯示正確答案','Show answer')}</button> <button class="btn" data-go="${m.tag}">${t('複習：第 '+(m.tag+1)+' 章','Review: chapter '+(m.tag+1))}</button></div>`}</div></div>`;}).join('')}
+ <div class="row"><button class="btn" id="mr">↺ ${t('全部重作','Reset all')}</button></div>`;
+ host.querySelectorAll('[data-m]').forEach(d=>{const i=+d.dataset.m;d.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{QS.mcq[i]=+b.dataset.o;if(QS.mcq['first'+i]==null)QS.mcq['first'+i]=+b.dataset.o;renderMCQ();renderDiag();});});
+ host.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{QS.mcq['r'+b.dataset.show]=1;renderMCQ();});
+ host.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.mode='A';S.chap=+b.dataset.go;render();});
+ host.querySelector('#mr').onclick=()=>{QS.mcq={};renderMCQ();renderDiag();};}
+function renderDiag(){const host=$('#diag');if(!host)return;const miss={};let ans=0,ok=0;
+ MCQ.forEach((m,i)=>{const f=QS.mcq['first'+i];if(f==null)return;ans++;if(f===m.a)ok++;else miss[m.tag]=(miss[m.tag]||0)+1;});
+ if(QS.res16){if(QS.diag16){miss[6]=(miss[6]||0)+1;miss[7]=(miss[7]||0)+1;}}
+ if(QS.q19.done&&QS.q19.n<3)miss[1]=(miss[1]||0)+1;
+ const keys=Object.keys(miss).sort((a,b)=>miss[b]-miss[a]);
+ host.innerHTML=`<h2>${t('錯題診斷','Error diagnosis')}</h2><p>${t('練習題首次作答','Practice first attempts')}：<b>${ok}/${ans}</b>${ans?'':t('（尚未作答）',' (none yet)')}　Q16：<b>${QS.res16?QS.res16.tot+'/6':'—'}</b>　Q19：<b>${QS.q19.done?QS.q19.n+'/3':'—'}</b></p>
+ ${keys.length?`<p>${t('建議優先複習：','Review first:')}</p><div class="row">${keys.map(k=>`<button class="btn" data-go="${k}">${t('第 '+(+k+1)+' 章 '+CH_NAMES[k][0],'Ch. '+(+k+1)+' '+CH_NAMES[k][1])}（${miss[k]}）</button>`).join('')}</div>`:`<p class="muted">${t('目前沒有需要加強的概念。','No weak concepts detected yet.')}</p>`}`;
+ host.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.mode='A';S.chap=+b.dataset.go;render();});}
+
+/* ===== Mode C components ===== */
+const WHW=[
+ {k:'Why',zh:'為什麼肌肉收縮時，粗肌絲與細肌絲本身並沒有縮短？',en:'Why don\'t the thick and thin filaments themselves shorten during contraction?',
+  az:'因為收縮靠的是「滑動」：肌凝蛋白頭部把細肌絲拉向肌節中央，兩種肌絲重疊增加、Z 線靠近，肌節變短；肌絲長度不變。',ae:'Because contraction works by sliding: myosin heads pull thin filaments toward the center, overlap increases, Z lines move closer and the sarcomere shortens; filament lengths stay the same.',src:'pdf',lab:'e1'},
+ {k:'How',zh:'ATP 如何使肌凝蛋白頭部脫離肌動蛋白？',en:'How does ATP make the myosin head let go of actin?',
+  az:'新的 ATP 結合到肌凝蛋白頭部 → 頭部放開肌動蛋白。接著 ATP 被水解為 ADP + Pᵢ，頭部才重新上膛。注意：脫離靠「結合」，上膛靠「水解」。',ae:'A new ATP binds the myosin head → the head releases actin. Then ATP is hydrolyzed to ADP + Pᵢ, re-cocking the head. Binding detaches; hydrolysis re-cocks.',src:'pdf',lab:'e3'},
+ {k:'What if',zh:'如果沒有 Ca²⁺，肌肉還能正常收縮嗎？',en:'What if there is no Ca²⁺ — can the muscle still contract?',
+  az:'不能。沒有 Ca²⁺ 結合肌鈣蛋白，原肌凝蛋白一直遮住結合位，上膛的頭部無法結合，就沒有動力衝程。',ae:'No. Without Ca²⁺ on troponin, tropomyosin keeps covering the sites; cocked heads cannot bind, so there is no power stroke.',src:'pdf',lab:'e4'},
+ {k:'What if',zh:'如果缺乏 ATP，肌肉會發生什麼變化？',en:'What if ATP is missing — what happens to the muscle?',
+  az:'頭部完成動力衝程後卡在肌動蛋白上無法脫離，肌肉僵硬（屍僵的原因）。',ae:'Heads finish the power stroke and stay stuck on actin; the muscle becomes stiff (the cause of rigor mortis).',src:'pdf',lab:'e3'},
+ {k:'Why',zh:'為什麼肌漿網（SR）對收縮這麼重要？',en:'Why is the sarcoplasmic reticulum (SR) so important?',
+  az:'SR 儲存 Ca²⁺；神經訊號使 SR 釋放 Ca²⁺ 啟動收縮，Ca²⁺ 被打回 SR 則讓肌肉放鬆。',ae:'The SR stores Ca²⁺; a nerve signal makes it release Ca²⁺ to start contraction, and pumping Ca²⁺ back causes relaxation.',src:'pdf',lab:'e2'},
+ {k:'What if',zh:'如果 ATP 能結合頭部，卻無法被水解，會怎樣？',en:'What if ATP could bind the head but not be hydrolyzed?',
+  az:'頭部能脫離，卻無法重新上膛，因此不能再結合、產生動力衝程，肌肉無法產生拉力。',ae:'The head could detach but not re-cock, so it could not bind again or make a power stroke; no force would be produced.',src:'inf'}];
+class WHWView{
+ constructor(host,opt={}){this.host=host;this.st={};this.sec=opt.sec||12;this.render();}
+ render(){this.host.innerHTML=`<div class="row" style="margin-bottom:6px"><label class="inl" for="whwS">${t('思考時間','Think time')}</label><select id="whwS">${[5,12,20,30].map(v=>`<option value="${v}" ${v==this.sec?'selected':''}>${v} s</option>`).join('')}</select></div>`+WHW.map((w,i)=>{const s=this.st[i]||{};return `<div class="q" data-w="${i}"><div class="stem"><span class="badge b-model">${w.k}</span> ${t(w.zh,w.en)} ${w.src==='inf'?B.inf():''}</div>
+  ${s.show?`<div class="fb good">${t(w.az,w.ae)}</div>${w.lab?`<button class="btn sage" data-lab="${w.lab}" style="margin-top:6px">🔬 ${t('到實驗室驗證','Verify in the lab')}</button>`:''}`:s.t!=null?`<div class="think">⏳ ${t('先在心裡回答…','Answer in your head first…')} <span class="timer">${s.t}</span> s <button class="btn" data-skip="${i}">${t('直接看答案','Reveal now')}</button></div>`:`<button class="btn pri" data-start="${i}">💭 ${t('開始思考','Start thinking')}</button>`}</div>`;}).join('');
+  this.host.querySelector('#whwS').onchange=e=>{this.sec=+e.target.value;};
+  this.host.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const i=+b.dataset.start;this.st[i]={t:this.sec};this.render();});
+  this.host.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>{this.st[+b.dataset.skip]={show:true};this.render();});
+  this.host.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>{const e=POE.find(x=>x.id===b.dataset.lab);S.mode='B';render();e.setup();LAB.playing=true;toast(tp('已套用：','Applied: ')+tp(e.zh,e.en));});}
+ tick(dt){this.acc=(this.acc||0)+dt;if(this.acc<1)return;this.acc=0;let ch=false;for(const i in this.st){const s=this.st[i];if(s.t!=null&&!s.show){s.t--;ch=true;if(s.t<=0){s.show=true;}}}if(ch)this.render();}
+}
+const MISC=[
+ {zh:'肌肉縮短，代表肌絲本身縮短。',en:'A shorter muscle means the filaments themselves shorten.',ok:false,cz:'錯。肌絲長度不變，是彼此滑動、重疊增加。',ce:'False. Filament lengths stay the same; they slide and overlap more.'},
+ {zh:'ATP 結合與 ATP 水解在橫橋循環中作用不同。',en:'ATP binding and ATP hydrolysis do different jobs in the cycle.',ok:true,cz:'對。結合 → 頭部脫離；水解 → 頭部重新上膛。',ce:'True. Binding → head detaches; hydrolysis → head re-cocks.'},
+ {zh:'Ca²⁺ 直接提供肌凝蛋白運動所需的能量。',en:'Ca²⁺ directly supplies the energy for myosin movement.',ok:false,cz:'錯。Ca²⁺ 是調控開關（結合肌鈣蛋白、暴露結合位）；能量來自 ATP。',ce:'False. Ca²⁺ is a regulatory switch (binds troponin, exposes sites); energy comes from ATP.'},
+ {zh:'肌肉放鬆就是單純停止 ATP 供應。',en:'Muscle relaxation is simply stopping the ATP supply.',ok:false,cz:'錯。放鬆是 Ca²⁺ 被打回 SR、原肌凝蛋白重新遮住結合位；沒有 ATP 反而會僵硬（屍僵）。',ce:'False. Relaxation is Ca²⁺ being pumped back into the SR so tropomyosin re-covers the sites; no ATP causes stiffness (rigor).'},
+ {zh:'肌凝蛋白頭部脫離肌動蛋白需要 ATP 結合。',en:'The myosin head needs ATP binding to detach from actin.',ok:true,cz:'對。新的 ATP 結合 → 頭部放開肌動蛋白。',ce:'True. A new ATP binds → the head lets go of actin.'},
+ {zh:'Ca²⁺ 結合的是原肌凝蛋白。',en:'Ca²⁺ binds tropomyosin.',ok:false,cz:'錯。Ca²⁺ 結合肌鈣蛋白，肌鈣蛋白再推動原肌凝蛋白。',ce:'False. Ca²⁺ binds troponin, which then moves tropomyosin.'}];
+function miscHTML(){return MISC.map((m,i)=>`<div class="q" data-mi="${i}"><div class="stem">${i+1}. ${t(m.zh,m.en)}</div><div class="row"><button class="btn" data-v="1">⭕ ${t('正確','True')}</button><button class="btn" data-v="0">❌ ${t('錯誤','False')}</button></div><div class="fbm" aria-live="polite"></div></div>`).join('');}
+function bindMisc(root){root.querySelectorAll('[data-mi]').forEach(d=>{const m=MISC[+d.dataset.mi];d.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v==='1';const good=v===m.ok;d.querySelector('.fbm').innerHTML=`<div class="fb ${good?'good':'bad'}">${good?'✓ ':'✗ '}${t(m.cz,m.ce)}</div>`;d.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));});});}
+const GLOSS=[['sarcomere','肌節','重複的收縮單位，Z 線到 Z 線','pdf'],['myofibril','肌原纖維','肌纖維內的長條結構，由肌節串成','pdf'],['muscle fiber','肌纖維','一個大型多核細胞','pdf'],['actin','肌動蛋白','細肌絲主體（微絲）','pdf'],['myosin','肌凝蛋白','粗肌絲；頭部形成橫橋','pdf'],['thin / thick filament','細肌絲／粗肌絲','肌動蛋白絲／肌凝蛋白絲','pdf'],['troponin','肌鈣蛋白','Ca²⁺ 結合處，推動原肌凝蛋白','pdf'],['tropomyosin','原肌凝蛋白','放鬆時遮住結合位','pdf'],['sarcoplasmic reticulum (SR)','肌漿網','特化的平滑內質網，儲存 Ca²⁺','pdf'],['cross-bridge','橫橋','肌凝蛋白頭部結合肌動蛋白','pdf'],['power stroke','動力衝程','Pᵢ 釋放後頭部擺動拉動細肌絲','pdf'],['sliding filament model','滑動肌絲模型（理論）','肌絲彼此滑動使肌節縮短','pdf'],['ATP hydrolysis','ATP 水解','ATP → ADP + Pᵢ，使頭部上膛','pdf'],['rigor mortis','屍僵','死後無 ATP，頭部無法脫離','pdf'],['striated / multinucleate','有橫紋／多核','骨骼肌外觀特徵','pdf'],['voluntary / involuntary','隨意／不隨意','是否受意識控制','pdf'],['Z line / M line','Z 線／M 線','肌節邊界／中央','ext'],['A band / I band / H zone','A 帶／I 帶／H 區','粗肌絲範圍／僅細肌絲／僅粗肌絲','ext']];
+function glossHTML(){return `<div class="tbwrap"><table class="tb"><thead><tr><th>English</th><th>${t('中文','Chinese')}</th><th>${t('說明','Meaning')}</th><th>${t('來源','Source')}</th></tr></thead><tbody>${GLOSS.map(g=>`<tr><td lang="en"><b>${g[0]}</b></td><td>${g[1]}</td><td>${g[2]}</td><td>${g[3]==='ext'?B.ext():B.pdf('p.19')}</td></tr>`).join('')}</tbody></table></div>`;}
+function rolesHTML(){return `<div class="tbwrap"><table class="tb"><thead><tr><th></th><th>Ca²⁺</th><th>ATP</th></tr></thead><tbody>
+<tr><td><b>${t('角色','Role')}</b></td><td>${t('調控「開關」','Regulatory switch')}</td><td>${t('能量與循環推進','Energy; drives the cycle')}</td></tr>
+<tr><td><b>${t('作用對象','Acts on')}</b></td><td>${t('肌鈣蛋白 → 原肌凝蛋白移開 → 結合位暴露','Troponin → tropomyosin moves → sites exposed')}</td><td>${t('肌凝蛋白頭部：結合 → 脫離；水解 → 上膛','Myosin head: binding → detach; hydrolysis → re-cock')}</td></tr>
+<tr><td><b>${t('來源／去處','From / to')}</b></td><td>${t('從 SR 釋放；打回 SR 則放鬆','Released from the SR; pumped back → relaxation')}</td><td>${t('粒線體製造（3.3）','Made by mitochondria (3.3)')}</td></tr>
+<tr><td><b>${t('缺乏時','If missing')}</b></td><td>${t('頭部無法結合 → 放鬆','Heads cannot bind → relaxed')}</td><td>${t('頭部無法脫離 → 僵硬（屍僵）','Heads cannot detach → stiff (rigor)')}</td></tr>
+<tr><td><b>${t('延伸','Extension')}</b></td><td colspan="2">${B.ext()} ${t('把 Ca²⁺ 打回 SR 的幫浦屬主動運輸，也消耗 ATP。','The pump that returns Ca²⁺ to the SR is active transport and also uses ATP.')}</td></tr></tbody></table></div>`;}
+function flashHTML(){const F=[['sarcomere','肌節'],['troponin','肌鈣蛋白'],['tropomyosin','原肌凝蛋白'],['cross-bridge','橫橋'],['power stroke','動力衝程'],['sarcoplasmic reticulum','肌漿網'],['myofibril','肌原纖維'],['rigor mortis','屍僵']];
+ return `<div class="grid3">${F.map((f,i)=>`<button class="cardflip" aria-pressed="false" data-fc="${i}"><span class="muted" style="font-size:13px">${t('想一想中文是什麼，再點開','Recall the Chinese term, then tap')}</span><div style="font-size:20px;font-weight:700" lang="en">${f[0]}</div><div class="fcb" hidden style="font-size:20px;color:var(--lav-d)">${f[1]}</div></button>`).join('')}</div>`;}
+function bindFlash(root){root.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.fcb').hidden=!on;});}
+function renderC(main){main.innerHTML=`<div class="card"><h2>${t('C｜深度知識理解','C | Deep understanding')}</h2><p>${t('Why → How → What if：先自己想，倒數結束再揭曉；再到實驗室驗證。','Why → How → What if: think first, the answer appears after the countdown; then verify in the lab.')}</p></div>
+ <div class="card"><h2>Why・How・What if</h2><div id="whw"></div></div>
+ <div class="card"><h2>${t('ATP 與 Ca²⁺ 的不同角色','Different roles of ATP and Ca²⁺')}</h2>${B.pdf('3.5 (p.19)')}${rolesHTML()}</div>
+ <div class="card"><h2>${t('常見錯誤觀念：正誤判斷（主動回憶）','Misconceptions: true or false (active recall)')}</h2><div id="misc">${miscHTML()}</div></div>
+ <div class="card"><h2>${t('術語閃卡','Term flashcards')}</h2><div id="fl">${flashHTML()}</div></div>`;
+ Anim.add(new WHWView($('#whw')));bindMisc($('#misc'));bindFlash($('#fl'));}
+/* ===== Mode A chapters ===== */
+const CH_SRC=['p.18–19','p.16–18','p.18–19','p.17・p.19','p.19','p.19','p.19','p.19','p.19','p.19・p.26–28'];
+function chapA(i,host){const P=x=>`<p>${x}</p>`;let html='';
+ const think=(zh,en)=>`<div class="think">💭 <b>${t('想一想','Think')}</b>：${t(zh,en)}</div>`;
+ switch(i){
+ case 0:html=P(t('想像你拿起一杯飲料送到嘴邊。手肘彎曲時，上臂前側的肱二頭肌變短、變粗，把前臂拉上來。拖動滑桿或按「舉起杯子」看看。','Imagine lifting a drink to your mouth. As the elbow bends, the biceps shortens and thickens, pulling the forearm up. Drag the slider or press “Lift the cup”.'))+`<div id="cA"></div>`+`<p>${B.ext()} ${t('「肌肉只能拉、不能推」與肱二頭肌例子屬於延伸教學情境。','“Muscles only pull” and the biceps example are extension context.')}</p>`+
+  `<div class="think">💭 <b>${t('先猜猜看','Make a guess')}</b>：${t('肌肉是怎麼「變短」的？','How does a muscle get shorter?')}<div class="row" style="margin-top:6px">${[['裡面的蛋白質像橡皮筋一樣縮短','Proteins inside shrink like rubber bands'],['裡面的蛋白質彼此滑動','Proteins inside slide past each other'],['不確定','Not sure']].map((g,j)=>`<button class="btn" data-g="${j}" aria-pressed="${S.guess===j}">${t(g[0],g[1])}</button>`).join('')}</div><div id="gfb" class="muted" style="margin-top:6px">${S.guess!=null?t('已記下你的猜測，第 5 章揭曉！','Guess saved — revealed in chapter 5!'):''}</div></div>`;break;
+ case 1:html=P(t('人體有三種肌肉（教材 3.5 表格）。點選卡片看特徵。今天的主角是讓你舉起杯子的骨骼肌。','There are three muscle types (table in 3.5). Tap a card. Today we focus on skeletal muscle.'))+B.pdf('3.5 (p.18)')+`<div id="mt">${muscleTypesHTML()}</div>`+
+  `<h3>${t('必要回顧','Quick review')}</h3><div class="grid3"><div class="q"><b>${t('微絲＝肌動蛋白絲','Microfilaments = actin filaments')}</b><br>${t('實心、兩股扭轉；直徑約 7 nm（最細）；功能包括肌肉收縮。','Solid rods, twisted double chain; ~7 nm (smallest); jobs include muscle contraction.')}<br>${B.pdf('3.4 (p.17)')}</div>
+  <div class="q"><b>${t('平滑內質網儲存 Ca²⁺','Smooth ER stores Ca²⁺')}</b><br>${t('肌漿網（SR）就是肌肉細胞中特化的平滑內質網。','The SR is the specialized smooth ER of muscle cells.')}<br>${B.pdf('3.3 (p.16)・3.5 (p.19)')}</div>
+  <div class="q"><b>${t('粒線體製造 ATP','Mitochondria make ATP')}</b><br>${t('肌原纖維周圍包著粒線體，提供循環所需的 ATP。','Myofibrils are surrounded by mitochondria, which supply ATP.')}<br>${B.pdf('3.3 (p.17)・3.5 (p.19)')}</div></div>
+  <div class="ext-block">${B.ext()} ${t('ATP 水解（ATP → ADP + Pᵢ）會釋放能量，這是一般生物學背景知識，教材在橫橋循環中直接使用此概念。','ATP hydrolysis (ATP → ADP + Pᵢ) releases energy — general background the source uses directly in the cycle.')}</div>`;break;
+ case 2:html=P(t('用「放大」按鈕、滑桿或下方路徑一層層深入。每一層都包含下一層。','Use Zoom, the slider or the path chips to go deeper. Each level contains the next.'))+`<div id="zm"></div>`+think('肌節是由哪兩種肌絲排列而成？','Which two kinds of filament make up a sarcomere?');break;
+ case 3:html=P(t('點選構造按鈕，在圖上突顯並閱讀說明。帶區名稱（Z、M、A、I、H）教材未列出，屬延伸教學但考試常見。','Tap a structure to highlight it. Band names (Z, M, A, I, H) are not in the source — extension content, but common in exams.'))+`<div id="an"></div><h3>${t('收縮前後對照','Before vs. after contraction')}</h3><p>${t('教材稱為 sliding filament model（滑動肌絲模型／理論）。','The source calls it the sliding filament model.')} ${B.pdf('p.19')}</p><div id="cmp"></div>`;break;
+ case 4:html=P(t('拖動滑桿讓肌節收縮或放鬆，觀察讀數：哪些變了？哪些沒變？','Drag the slider to contract or relax the sarcomere. Which readouts change, which do not?'))+`<div id="ss"></div><div class="fb good" style="margin-top:10px"><b>${t('結論','Conclusion')}</b>：${t('肌凝蛋白頭部把細肌絲拉向肌節中央，兩種肌絲彼此滑過、重疊增加，肌節變短；肌動蛋白絲與肌凝蛋白絲本身長度不變。','Myosin heads pull thin filaments toward the center; filaments slide past each other and overlap more, so the sarcomere shortens — actin and myosin filaments do not change length.')} ${B.pdf('p.19')}<br>${B.ext()} ${t('I 帶、H 區變窄而 A 帶不變的帶區描述屬延伸教學。','The band behaviour (I and H narrow, A constant) is extension content.')}</div>`+(S.guess!=null?`<div class="think">${t('你在第 1 章的猜測：','Your chapter-1 guess: ')}<b>${[t('蛋白質縮短','proteins shrink'),t('蛋白質滑動','proteins slide'),t('不確定','not sure')][S.guess]}</b> → ${S.guess===1?t('答對了！','Correct!'):t('正確答案是「彼此滑動」。','The answer is “they slide”.')}</div>`:'');break;
+ case 5:html=P(t('一步步看 Ca²⁺ 如何「打開開關」。每一步都是下一步的原因。','Step through how Ca²⁺ flips the switch. Each step causes the next.'))+B.pdf('3.5 step 1–3 (p.19)')+`<div id="car"></div>`+think('如果第 ③ 步 Ca²⁺ 沒有結合肌鈣蛋白，後面哪些步驟會停住？','If Ca²⁺ never binds troponin in step ③, which later steps stop?');break;
+ case 6:html=P(t('本章是核心。用播放、暫停、上一步／下一步與速度控制，逐格看肌凝蛋白頭部的角度變化。也可以切換 Ca²⁺ 與 ATP，看循環在哪裡停住。','The core chapter. Use play/pause/step/speed to follow the myosin head angle. Toggle Ca²⁺ and ATP to see where the cycle stops.'))+B.pdf('3.5 step 3–6 (p.19)')+
+  `<div class="row" style="margin:8px 0"><button class="btn" id="tCa" aria-pressed="true"></button><button class="btn" id="tAtp" aria-pressed="true"></button></div><div id="cy"></div>
+  <div class="fb good" style="margin-top:10px"><b>${t('記住順序','Remember the order')}</b>：${t('上膛（ADP+Pᵢ）→ 結合 → Pᵢ 釋放・動力衝程 → ADP 釋放 → ATP 結合・脫離 → ATP 水解・重新上膛','Cocked (ADP+Pᵢ) → bind → Pᵢ release & power stroke → ADP release → ATP binds & detach → ATP hydrolysis & re-cock')}<br>${t('只要 Ca²⁺ 存在、ATP 充足，循環就一再重複。','The cycle repeats while Ca²⁺ is present and ATP is available.')}</div>`;break;
+ case 7:html=`<h3>${t('肌肉放鬆','Relaxation')}</h3>`+B.pdf('3.5 step 7 (p.19)')+`<div id="rel"></div><h3>${t('屍僵模擬','Rigor simulation')}</h3>`+B.pdf('Rigor mortis (p.19)')+P(t('先按播放讓循環運轉，再按「模擬死後 ATP 耗盡」。頭部會在哪一步卡住？','Play the cycle, then press “Simulate ATP depletion after death”. Where does the head get stuck?'))+
+  `<div class="row" style="margin:6px 0"><button class="btn" id="rgOff">☠ ${t('模擬死後 ATP 耗盡','Simulate ATP depletion after death')}</button><button class="btn" id="rgOn">🟢 ${t('恢復 ATP','Restore ATP')}</button></div><div id="rg"></div>
+  <div class="q"><b>${t('教材重點','From the source')}</b>：${t('死後沒有 ATP，肌凝蛋白頭部無法從肌動蛋白脫離，肌肉維持僵硬（約死後 2–4 小時開始，持續約 24–48 小時）。','After death there is no ATP, so myosin heads cannot detach from actin and muscles stay stiff (starts ~2–4 h after death, lasts ~24–48 h).')}
+  <div class="ext-block">${B.ext()} ${t('屍僵並非永久鎖死：之後會隨肌肉蛋白質分解而逐漸緩解。發生與持續時間只是大約值，會受環境溫度、死前活動量、體型等條件影響。','Rigor is not a permanent lock: it later fades as muscle proteins break down. The timings are approximate and vary with ambient temperature, activity before death, body size and other conditions.')}</div></div>`;break;
+ case 8:html=P(t('每題先保留思考時間，倒數結束才揭曉；再到實驗室驗證。','Each question gives you think time before the answer; then verify in the lab.'))+`<div id="whw"></div>`;break;
+ case 9:html=`<h3>${t('重要英文術語','Key English terms')}</h3>${glossHTML()}<h3>${t('常見錯誤觀念','Common misconceptions')}</h3><div id="misc">${miscHTML()}</div>
+  <h3>${t('考試重點','Exam points')}</h3><ul><li>${t('原始 Q16 排序：Ca²⁺ 從 SR 釋放 → Ca²⁺ 結合肌鈣蛋白 → 動力衝程 → ATP 結合肌凝蛋白頭部。','Original Q16 order: Ca²⁺ released from the SR → Ca²⁺ binds troponin → power stroke → ATP binds the myosin head.')}</li><li>${t('死後無 ATP：「ATP 結合頭部」無法發生 → 頭部放不開肌動蛋白 → 屍僵。','No ATP after death: “ATP binds the head” cannot happen → heads cannot release actin → rigor.')}</li><li>${t('骨骼肌：有橫紋、多核、隨意；SR 儲存 Ca²⁺。','Skeletal muscle: striated, multinucleate, voluntary; the SR stores Ca²⁺.')}</li><li>${t('細肌絲＝肌動蛋白＋原肌凝蛋白＋肌鈣蛋白；粗肌絲＝肌凝蛋白。','Thin = actin + tropomyosin + troponin; thick = myosin.')}</li></ul>
+  <button class="btn pri" id="toD">📝 ${t('前往 D 模式：原始考題與錯題診斷','Go to mode D: original items & diagnosis')}</button>`;break;}
+ host.innerHTML=html;
+ // mount
+ if(i===0){Anim.add(new ArmView($('#cA')));host.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.guess=+b.dataset.g;host.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#gfb').innerHTML=t('已記下你的猜測，第 5 章揭曉！','Guess saved — revealed in chapter 5!');});}
+ if(i===1)bindMuscleTypes($('#mt'));
+ if(i===2)Anim.add(new ZoomView($('#zm')));
+ if(i===3){new AnatomyView($('#an'));Anim.add(new CompareView($('#cmp')));}
+ if(i===4)Anim.add(new SarcSlider($('#ss')));
+ if(i===5)Anim.add(new CaRegView($('#car'),'act'));
+ if(i===6){const env={ca:100,atp:true};const cy=Anim.add(new CycleView($('#cy'),{env:()=>env}));
+  const sync=()=>{$('#tCa').innerHTML=env.ca>50?('🟡 '+t('Ca²⁺ 存在（按此移除）','Ca²⁺ present (tap to remove)')):('⚪ '+t('Ca²⁺ 已移除（按此加入）','Ca²⁺ removed (tap to add)'));$('#tCa').setAttribute('aria-pressed',env.ca>50);
+   $('#tAtp').innerHTML=env.atp?('🟢 '+t('ATP 充足（按此關閉）','ATP available (tap to remove)')):('⚪ '+t('沒有 ATP（按此加入）','No ATP (tap to add)'));$('#tAtp').setAttribute('aria-pressed',env.atp);};
+  $('#tCa').onclick=()=>{env.ca=env.ca>50?0:100;sync();};$('#tAtp').onclick=()=>{env.atp=!env.atp;sync();};sync();}
+ if(i===7){Anim.add(new CaRegView($('#rel'),'rel'));const env={ca:100,atp:true};Anim.add(new CycleView($('#rg'),{env:()=>env}));$('#rgOff').onclick=()=>{env.atp=false;toast(tp('ATP 已耗盡','ATP depleted'));};$('#rgOn').onclick=()=>{env.atp=true;toast(tp('ATP 已恢復','ATP restored'));};}
+ if(i===8)Anim.add(new WHWView($('#whw')));
+ if(i===9){bindMisc($('#misc'));$('#toD').onclick=()=>{S.mode='D';render();};}}
+function renderA(main){const i=S.chap;S.visited.add(i);
+ main.innerHTML=`<div class="lesson"><nav class="toc" aria-label="${tp('章節','Chapters')}">${CH_NAMES.map((c,j)=>`<button data-c="${j}" ${j===i?'aria-current="true"':''}><span class="n">${String(j+1).padStart(2,'0')}</span><span>${t(c[0],c[1])}</span>${S.visited.has(j)&&j!==i?'<span class="dn" aria-label="visited">✓</span>':''}</button>`).join('')}</nav>
+ <article class="card"><div class="chap-h"><div class="big" aria-hidden="true">${String(i+1).padStart(2,'0')}</div><div><h2>${t(CH_NAMES[i][0],CH_NAMES[i][1])}</h2><div>${i===0?B.ext():B.pdf('PDF '+CH_SRC[i])}</div></div></div><div id="chb"></div>
+ <div class="pager"><button class="btn" id="pv" ${i===0?'disabled':''}>← ${t('上一章','Previous')}</button><span class="muted" style="align-self:center">${i+1} / 10</span><button class="btn pri" id="nx" ${i===9?'disabled':''}>${t('下一章','Next')} →</button></div></article></div>`;
+ chapA(i,$('#chb'));
+ $$('.toc [data-c]').forEach(b=>b.onclick=()=>{S.chap=+b.dataset.c;render(true);});
+ $('#pv').onclick=()=>{S.chap--;render(true);};$('#nx').onclick=()=>{S.chap++;render(true);};}
+function renderB(main){main.innerHTML=`<div class="card"><h2>${t('B｜互動虛擬實驗室','B | Interactive virtual lab')}</h2><p>${t('調整 Ca²⁺ 與 ATP，觀察肌鈣蛋白、原肌凝蛋白、肌凝蛋白頭部與肌節帶區的即時變化。','Adjust Ca²⁺ and ATP and watch troponin, tropomyosin, myosin heads and the sarcomere bands respond.')}</p></div><div id="labH"></div>`;
+ Anim.add(new LabView($('#labH')));}
+/* ===== shell ===== */
+function render(scrollTop){S.fk=innerWidth<600?1.22:innerWidth<900?1.08:1;Anim.clear();const main=$('#main');
+ $$('nav.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+ $$('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
+ document.documentElement.lang=S.lang==='en'?'en':'zh-Hant-TW';
+ ({A:renderA,B:renderB,C:renderC,D:renderD})[S.mode](main);
+ if(scrollTop)window.scrollTo({top:0});}
+function shellText(){$('#ttl').innerHTML=t('肌肉收縮與橫橋循環','Muscle Contraction & the Cross-Bridge Cycle')+`<small>${t('沉浸式互動學習軟體・高中預修生物','Immersive interactive learning · Pre-AP/IB-level biology')}</small>`;
+ const M=[['A','沉浸式引導教學','Guided immersive lesson'],['B','互動虛擬實驗室','Interactive virtual lab'],['C','深度知識理解','Deep understanding'],['D','考試複習與測驗','Exam review & quiz']];
+ $('nav.modes').innerHTML=M.map(m=>`<button data-m="${m[0]}" aria-pressed="${S.mode===m[0]}"><b>${m[0]}</b>${S.lang==='en'?m[2]:S.lang==='zh'?m[1]:m[1]+'<span class="be">'+m[2]+'</span>'}</button>`).join('');
+ $$('nav.modes button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;render(true);});
+ $('#foot').innerHTML=`${B.model()} ${t('本軟體依據原始 PDF 教材 3.4–3.5（第 17–19 頁）與練習題 16、19（第 26–28 頁）製作；標示【延伸教學】者為教材以外的補充。全部文字為 HTML／SVG 即時渲染，可離線使用。','Built from the source PDF sections 3.4–3.5 (pp.17–19) and practice items 16 and 19 (pp.26–28); items marked [Extension] go beyond the source. All text is live HTML/SVG; works offline.')} · PrepForBio_M16_Grok_V01`;}
+function init(){$$('#langSeg button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;shellText();render();});shellText();render();requestAnimationFrame(ts=>Anim.loop(ts));}
+document.addEventListener('DOMContentLoaded',init);
+let _rz;addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(()=>{const k=innerWidth<600?1.22:innerWidth<900?1.08:1;if(k!==S.fk)render();},250);});
+</script></body></html>
